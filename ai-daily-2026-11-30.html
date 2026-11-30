@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三木AI 每日一刻钟 | 2026-11-30</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+        .header {text-align:center;margin-bottom:28px;}
+        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
+        .nav-brand {display:flex;align-items:center;gap:8px;}
+        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .nav-sub {font-size:11px;color:var(--text-muted);}
+        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
+        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
+        .nav-date-text{font-weight:500;color:var(--text-primary);}
+        .nav-right {display:flex;align-items:center;gap:8px;}
+        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
+        .nav-calendar-btn:hover{opacity:.9;}
+        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+        .quick-tips-list {list-style:none;}
+        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+        .section {margin-bottom:24px;}
+        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+        .editor-pick-content p {margin-bottom:8px;}
+        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+        .footer-text {font-size:12px;color:var(--text-muted);}
+        .footer-brand {font-weight:600;color:var(--text-secondary);}
+        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
+        .calendar-overlay.active {display:flex;}
+        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
+        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
+        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
+        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
+        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
+        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
+        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
+        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
+        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
+        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
+        .calendar-day:disabled {cursor:default;color:var(--border);}
+        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
+        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
+        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
+        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1 class="header-title">三木AI 每日一刻钟</h1>
+  <p class="header-sub">每天15分钟，读懂AI世界</p>
+  <span class="header-date">2026年11月30日 星期一</span>
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <div class="nav-brand">
+    <span class="nav-logo">🤖 三木AI</span>
+    <span class="nav-sub">每日一刻钟</span>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location.href='ai-daily-2026-11-29.html'">‹</button>
+    <span class="nav-date-text">2026-11-30</span>
+    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
+  <div class="calendar-modal" onclick="event.stopPropagation()">
+    <div class="calendar-header">
+      <span class="calendar-title">📅 选择日期</span>
+      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    </div>
+    <div class="calendar-nav">
+      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <span class="calendar-nav-month" id="calMonth">2026年11月</span>
+      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
+      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    </div>
+    <div class="calendar-grid" id="calDays"></div>
+    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <p class="intro-text">周一开局，两条主线同时发力：一是国产算力开始「交作业」——中国电信把用 8192 张昇腾 910C 训练出的 2850 亿参数模型连同 32 页技术报告一并开源，华为云昇腾 950 智算集群同日面向海外商用；二是华盛顿的聚光灯全部打向英伟达——GTC 大会移师美国首都，黄仁勋却因 12 月 1 日众议院闭门质询、12 月 3 日参议院公开听证而分身乏术。商业端，谷歌签下每月约 9.2 亿美元向 SpaceX 租用 11 万块 GPU 的大单，算力租赁正成为巨头之间的新型基础设施交易。<strong>开源在透明化，监管在逼近核心，算力在金融化——AI 产业的三种走向今天同时可见</strong>。</p>
+</div>
+
+<!-- Quick Tips -->
+<div class="quick-tips">
+  <div class="quick-tips-title">🔥 今日要点速览</div>
+  <ul class="quick-tips-list">
+    <li><strong>中国电信开源 Xing4.1-Preview：8192 张昇腾 910C 训出 2850 亿参数 MoE</strong>：权重与 API 一并开放，随包公开 32 页技术报告，披露八千卡集群训练全流程；SuperCLUE 11 月智能体场景 96.2 分、代码 73.3 分</li>
+    <li><strong>黄仁勋面临国会「连环质询」：12/1 闭门作证、12/3 公开听证，GTC 主题演讲改由高管代讲</strong>：众议院三个委员会主席称内部调查仍不足以消除国家安全担忧；另据报道 SEC 已就英伟达会计披露启动调查</li>
+    <li><strong>DeepMind 负责人专访：递归自我改进驱动 Gemini 4 两月四连发，超 75% 代码由 AI 编写</strong>：Koray Kavukcuoglu 称 AI 已在人类监督下参与设计下一代模型，但谷歌不会完全放弃人工监督</li>
+    <li><strong>Gemini 4 Carbon 全面开放：引导价今日到期，12 月 1 日起翻倍</strong>：每百万 Token 输入 2 美元/输出 10 美元的入门价仅保留到 11 月 30 日，之后升至 4 美元与 20 美元</li>
+    <li><strong>谷歌签下算力租赁大单：每月约 9.2 亿美元向 SpaceX 租用 11 万块英伟达 GPU</strong>：合约期 2026 年 10 月至 2029 年 6 月，总额约 300 亿美元；SpaceX 正从火箭公司转型为算力供应商</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">⚡</div>
+    <span class="section-title">技术前沿动态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">国产开源</span>
+          <h3 class="card-title">中国电信开源 Xing4.1-Preview：8192 张昇腾 910C 训出 2850 亿参数 MoE，32 页技术报告全公开</h3>
+        </div>
+        <p class="card-summary">中国电信将 Xing4.1-Preview 的权重与 API 一并开放：总参数 2850 亿、单 Token 激活约 170 亿，支持百万 Token 级上下文，全程在 8192 张昇腾 910C 与昇思 MindSpore 上训练完成。随包发布的 32 页技术报告披露了架构选型细节——团队比较「60 层窄专家」与「45 层宽专家」两套方案后选择后者，因专家加宽后矩阵乘法块更大、砍掉 15 层压缩了向量与串行开销，单这一项把训练吞吐拉高约 10%。SuperCLUE 2026 年 11 月两个核心场景总榜中该模型均列第三（智能体 96.2 分、代码 73.3 分），权重提供 MindSpore 原生与转换后的 PyTorch 格式，可经 vLLM、SGLang 部署。<strong>行业焦点正从「国产算力能不能训大模型」转向「如何围绕硬件长板高效训」</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#中国电信</span>          <span class="card-tag">#开源大模型</span>          <span class="card-tag">#昇腾</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg5ODgxMzE4OA==&mid=2247484283&idx=1&sn=d0d6c1510d1dce12aa806eed96466639&chksm=c18ffdfe3df482e972bc26d4254dfe6d6820f356e54f30c283ae248087e927e4f65870a2a9e0#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">模型开放</span>
+          <h3 class="card-title">谷歌 Gemini 4 Carbon 全面开放：定位「考验模型上限」，引导价今日到期后翻倍</h3>
+        </div>
+        <p class="card-summary">谷歌将 Gemini 4 Carbon 从定向计划推向所有人：开发者可通过 Gemini API 在 AI Studio、Android Studio 调用，Google AI Ultra 订阅用户在 Gemini 应用、搜索 AI 模式和 Antigravity 中可用。定位上 Argon 适合多数日常工程，Carbon 面向多步编程调试、开放式科研与漏洞研究，代价是消耗更多思考 Token。价格窗口即将关闭：每百万输入 2 美元、输出 10 美元的引导价仅保留到 11 月 30 日，12 月 1 日起翻倍至 4 美元与 20 美元。谷歌同时公布其在 Gray Swan 提示注入测试中成功率 0%、自适应红队下单次突破率 0.8%（Argon 为 3.1%），榜单数字多为厂商口径，适合当自测起点而非定论。<strong>「先用低价养习惯、再用价格筛场景」正在成为旗舰模型的定价新玩法</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Google</span>          <span class="card-tag">#Gemini 4</span>          <span class="card-tag">#定价</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg5ODgxMzE4OA==&mid=2247484283&idx=1&sn=d0d6c1510d1dce12aa806eed96466639&chksm=c18ffdfe3df482e972bc26d4254dfe6d6820f356e54f30c283ae248087e927e4f65870a2a9e0#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-green">具身智能</span>
+          <h3 class="card-title">优必选发布新一代工业人形机器人 Walker S3：2070 TOPS 端侧算力，主打「开箱即开工」</h3>
+        </div>
+        <p class="card-summary">优必选 11 月 29 日发布新一代工业人形机器人 Walker S3：身高 174 厘米、重 59.3 公斤、拥有 51 个自由度，端侧算力达 2070 TOPS、较上一代提升 5 至 6 倍；产品融合 VLA 大模型、Thinker-RSI 自进化机制与 Co-Agent 群脑网络 3.0，部署效率提升 38%，灵巧手精度提升 22%，单次作业最长 8 小时并支持 30 秒换电。此前一日该机器人还展示了速降、冲刺与跳跃等全身动态能力。对人形机器人而言，这一代产品要回答的问题已经从「能不能动」变成「在产线上能不能连续干满一个班次」。<strong>工业人形机器人的竞争重心正从演示视频转向换班记录</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#优必选</span>          <span class="card-tag">#人形机器人</span>          <span class="card-tag">#Walker S3</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485530&idx=1&sn=1f64a3e1fe5f5933a3c1e4d26c5ca870&chksm=eb36ae0ca48dfeedd8d86dff0e73a6ff9ddaf8bfc19eaf003ed65627c38fbd63d3ee2f06a11a#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌏</div>
+    <span class="section-title">国内外AI动态</span>
+    <span class="section-count">4条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-red">国会审查</span>
+          <h3 class="card-title">黄仁勋面临国会「连环质询」：12/1 众议院闭门作证、12/3 参议院出口管制听证，GTC 演讲改由高管代讲</h3>
+        </div>
+        <p class="card-summary">英伟达 GTC 华盛顿站 11 月 30 日至 12 月 3 日举行，但 CEO 黄仁勋原定 12 月 1 日的主题演讲已改为由 Ian Buck 等四位高管分头主讲，公司拒绝说明其是否到场。原因是日程冲突：12 月 1 日他须接受众议院三个委员会的闭门质询，12 月 3 日作为唯一证人出席参议院银行委员会「保护美国 AI 优势：出口管制监督」公开听证。三个众议院委员会主席在联合声明中表示，英伟达此前的内部调查与复职决定仍不足以消除国家安全顾虑；另据 Fortune 等报道，SEC 已就公司会计披露启动调查，约 9.74 亿美元芯片流向中国的问题正被四起联邦案件追踪。<strong>英伟达面对的不是一次性听证，而可能是一个延续至明年的审查周期</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#GTC</span>          <span class="card-tag">#出口管制</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261129A0AOW900" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">巨头专访</span>
+          <h3 class="card-title">DeepMind 负责人：递归自我改进驱动 Gemini 4 两月四连发，超 75% 代码由 AI 编写</h3>
+        </div>
+        <p class="card-summary">DeepMind 负责人 Koray Kavukcuoglu 在《金融时报》专访中表示，近两个月 Gemini 4 的能力跃升和发布节奏加快，来自递归自我改进——让现有 AI 系统在人类监督下参与设计、训练和优化下一代模型。四款模型 Argon、Carbon、Hydrogen、Neon 两个月内陆续发布，其中承担性价比平衡的中端 Neon上线后创下单日使用纪录。DeepMind 217 页安全报告显示，截至 2026 年 9 月该实验室超 75% 的代码由 AI 参与，但 88% 的代码更改仍需人类工程师指导。他明确一条边界：为防止能力远超人类的系统失控，谷歌不会完全放弃人工监督。<strong>「AI 造 AI」已从口号进入排产表，监督边界成为与能力同步增长的新议题</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#DeepMind</span>          <span class="card-tag">#Gemini 4</span>          <span class="card-tag">#递归自我改进</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261129A0CSSW00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">国内大厂</span>
+          <h3 class="card-title">腾讯官宣 AI 原生语音助手 Chatterfly 今日发布：现场挑战「不用键盘工作一天」</h3>
+        </div>
+        <p class="card-summary">腾讯宣布将于 11 月 30 日 10 时发布 AI 原生语音助手 Chatterfly，主打「能动口绝不动手」：直播中将由多位员工挑战不用键盘工作一天，仅靠语音完成写周报、做策划、发邮件与 AI 编程等任务。此前腾讯已推出 Chatterfly 输入法，此次将语音能力从输入工具扩展为完整的工作型智能体入口。语音交互正在从「打字替代」升级为「任务入口」，国内大厂在智能体入口上的卡位战进一步升温。<strong>当智能体的入口从对话框变成一句话，「动口」与「动手」的效率差就是新的产品护城河</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#腾讯</span>          <span class="card-tag">#Chatterfly</span>          <span class="card-tag">#语音助手</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485530&idx=1&sn=1f64a3e1fe5f5933a3c1e4d26c5ca870&chksm=eb36ae0ca48dfeedd8d86dff0e73a6ff9ddaf8bfc19eaf003ed65627c38fbd63d3ee2f06a11a#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">出口管制</span>
+          <h3 class="card-title">美国扩大 AI 芯片出口管制：英伟达暂停向东南亚五国交付 AI 服务器，云算力首次纳入许可</h3>
+        </div>
+        <p class="card-summary">美国商务部 11 月 19 日生效的临时最终规则扩大先进计算芯片出口管制：向新加坡、马来西亚、泰国、印度尼西亚、巴西出口或再出口特定高性能 AI 芯片须事先取得许可。英伟达随后通知戴尔、超微等服务器厂商暂停向上述市场交付搭载先进 AI 芯片的产品，部分厂商暂停接新单。新规最值得注意的变化是监管触角从「硬件出口」延伸到「云端算力服务」：海外数据中心向受限地区提供大规模算力租赁同样纳入许可，既有业务给 90 天过渡期至 2027 年 2 月中旬。对东南亚狂飙的数据中心项目意味着交付延期与订单重估，对国内算力产业链则是「自主可控」从口号变成采购清单上的硬约束。<strong>算力出口管制的边界，正从芯片物理边界扩展到云端服务边界</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#出口管制</span>          <span class="card-tag">#英伟达</span>          <span class="card-tag">#东南亚</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg5ODgxMzE4OA==&mid=2247484283&idx=1&sn=d0d6c1510d1dce12aa806eed96466639&chksm=c18ffdfe3df482e972bc26d4254dfe6d6820f356e54f30c283ae248087e927e4f65870a2a9e0#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-green">📈</div>
+    <span class="section-title">投资与商业</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-green">算力租赁</span>
+          <h3 class="card-title">谷歌向 SpaceX 租用 11 万块英伟达 GPU：每月约 9.2 亿美元，三年合约总额约 300 亿</h3>
+        </div>
+        <p class="card-summary">据监管文件与媒体报道，谷歌与 SpaceX 签下算力租赁协议：每月支付约 9.2 亿美元租用11 万块英伟达 GPU 及配套设备，合约期从 2026 年 10 月至 2029 年 6 月，总额约 300 亿美元。更早前 Anthropic 曾约定每月支付约 12.5 亿美元租用超过 22 万块 GPU。马斯克 11 月 28 日在 X 称谷歌已表达租用更多算力的意向，未披露新增规模。星座收入之外，算力出租正成为 SpaceX 新的第二增长曲线。<strong>火箭公司转型算力供应商，巨头间的算力交易正在「去采购化」、走向长租化</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Google</span>          <span class="card-tag">#SpaceX</span>          <span class="card-tag">#算力租赁</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzA3MzE0NDAyOQ==&mid=2451509436&idx=1&sn=861616d73c1e1be1d50aab617238ec24&chksm=8900095474703304e38b75f8d727b03b9cac4bb8484ef8e61f77d786cb80a43193b83f7a2d6b#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">融资受阻</span>
+          <h3 class="card-title">英伟达 5000 亿美元 AI 融资计划推进艰难：担保仅覆盖项目成本 25%，至今未投一分钱</h3>
+        </div>
+        <p class="card-summary">据华尔街日报报道，英伟达与阿波罗、贝莱德、黑石等六大金融机构合作、计划募集超 5000 亿美元第三方资本支持 AI 基础设施的方案，至今仍未投入任何资金。主要原因是金融机构认为英伟达提供的担保力度不足——仅覆盖项目成本的 25%，而博通在类似项目中担保比例达到 85%，贷方更倾向于后者。同日《同花顺财经》深度文章警示循环融资风险：英伟达曾为某数据中心 20 年租金与电力采购提供全额兜底，博通亦为 630 亿美元 SPV 提供 430 亿至 435 亿美元残值兜底，与 2000 年电信泡沫时期朗讯、北电的买方信贷模式如出一辙。CFO 克雷斯表示未来将更审慎使用资产负债表支持生态。<strong>担保比例成为算力军备竞赛的隐秘杠杆，也是最大的风险敞口</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#循环融资</span>          <span class="card-tag">#担保</span>          
+          <a class="card-link" href="https://www.cfi.net.cn/p20261129000074.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">智能体商业</span>
+          <h3 class="card-title">Stripe：黑五成 AI 智能体购物迄今最忙一天，AI 引流转化率比非 AI 高 68%</h3>
+        </div>
+        <p class="card-summary">Stripe 数据显示，黑色星期五成为 AI 智能体购物迄今最忙的一天：Link 钱包智能体交易量较此前纪录日增长 36%、笔数增长 32%，支出较前一周五增长 95%，三分之一的智能体购物者为首次使用，单笔最高超过 1 万美元。Forter 数据显示 11 月 22-28 日 Meta Muse 占其网络检测到的AI 智能体购物订单 53%，Grok 19%、ChatGPT 18%；Adobe 数据显示黑五 AI 引流访问的转化率比非 AI 访问高 68%（2025 年为 38%）。今天是网络星期一（Cyber Monday），智能体购物有望再创新高。<strong>AI 购物智能体一年内从试用走向主力，电商流量入口的迁移已经开始</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Stripe</span>          <span class="card-tag">#AI 购物</span>          <span class="card-tag">#黑五</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzA3MzE0NDAyOQ==&mid=2451509436&idx=1&sn=861616d73c1e1be1d50aab617238ec24&chksm=8900095474703304e38b75f8d727b03b9cac4bb8484ef8e61f77d786cb80a43193b83f7a2d6b#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🏛️</div>
+    <span class="section-title">政策与行业生态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-red">数据资产</span>
+          <h3 class="card-title">Character.AI 2100 万用户聊天记录明日拍卖：42 州总检察长联合出手阻截</h3>
+        </div>
+        <p class="card-summary">Character.AI 的 2100 万用户聊天记录被列入破产资产，计划于 12 月 1 日拍卖，42 个州的总检察长联合提出反对。这起争议的落点不在某家公司，而在一个尚无判例的问题：用户与 AI 的对话日志，究竟算不算可以打包出售的资产。与此前 Talkie 因涉性内容遭全球下架相呼应，AI 陪伴类应用的隐私、内容与数据归属三重风险正同时爆发。判决一旦成形，会同时约束所有把会话数据视为「沉淀」的平台。<strong>「你和 AI 聊过的话」的产权归属，可能成为下一个全球性立法议题</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Character.AI</span>          <span class="card-tag">#数据资产</span>          <span class="card-tag">#破产拍卖</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg5ODgxMzE4OA==&mid=2247484283&idx=1&sn=d0d6c1510d1dce12aa806eed96466639&chksm=c18ffdfe3df482e972bc26d4254dfe6d6820f356e54f30c283ae248087e927e4f65870a2a9e0#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">标准话语权</span>
+          <h3 class="card-title">中国已牵头 78 项 AI 国际标准，两项应用安全国标（政务/金融）公开征求意见</h3>
+        </div>
+        <p class="card-summary">据市场监管总局发布会，中国已牵头制定 78 项人工智能国际标准，并联合多国提出全球首个生成式 AI 治理国际标准提案《生成式人工智能系统风险应对指南》，聚焦深度伪造、模型「投毒」等风险。同期，全国网安标委就《网络安全技术 人工智能应用安全 政务》《金融》两项国家标准化指导性技术文件公开征求意见，截止 12 月 20 日。标准输出与应用安全规范双线推进，意味着中国在 AI 治理上正同时争取国际话语权与国内落地抓手。<strong>规则之争从立法先行转向标准先行，谁定标准谁定门槛</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#AI 标准</span>          <span class="card-tag">#国际标准</span>          <span class="card-tag">#应用安全</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485530&idx=1&sn=1f64a3e1fe5f5933a3c1e4d26c5ca870&chksm=eb36ae0ca48dfeedd8d86dff0e73a6ff9ddaf8bfc19eaf003ed65627c38fbd63d3ee2f06a11a#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">算力出海</span>
+          <h3 class="card-title">华为云灵衢昇腾 950 智算集群今日面向海外商用：国产超节点算力正式出海</h3>
+        </div>
+        <p class="card-summary">据财联社报道，华为云灵衢昇腾 950 智算集群服务将于 11 月 30 日面向全球（海外）市场商用：该集群基于自研灵衢互联协议实现通算与智算一体化调度，性能提升 20%，并具备五级快速恢复机制。此前该服务已于 9 月 30 日在国内市场商用，此次出海意味着国产超节点算力开始承接海外 AI 训练与推理需求。同期中原首个「量超智融合计算系统」在郑州上线，首次把量子真机与国产超算、智算整合为统一调度的混合算力底座。<strong>在出口管制收紧的同一天，国产算力向海外市场亮牌——算力的地缘叙事进入双向流动</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#华为云</span>          <span class="card-tag">#昇腾950</span>          <span class="card-tag">#算力出海</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485530&idx=1&sn=1f64a3e1fe5f5933a3c1e4d26c5ca870&chksm=eb36ae0ca48dfeedd8d86dff0e73a6ff9ddaf8bfc19eaf003ed65627c38fbd63d3ee2f06a11a#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="editor-pick">
+  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
+  <div class="editor-pick-content"><p>周一的资讯里，「透明」成了一个反常的关键词。中国电信开源 2850 亿参数模型时，把 32 页技术报告连同架构取舍的理由一并交了出来——为什么选 45 层宽专家而不是 60 层窄专家，都写给了同行看。这种「连怎么训的都公开」的做法，正在国产开源阵营里形成新的竞争维度。</p><p>与之相对的是两场不透明的博弈：华盛顿的听证会要追问英伟达的芯片到底流向了哪里，而 Character.AI 的 2100 万条用户聊天记录，将在明天以破产资产的身份被拍卖——用户与 AI 的对话究竟算不算可以出售的财产，42 位总检察长正在抢答这个问题。<strong>当算力变成金融资产、对话变成待拍资产，AI 产业的每一样东西都在等待重新定价</strong>。</p></div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+  <p class="footer-text">2026年11月30日 星期一</p>
+</div>
+  </div>
+  <script>
+  (function() {
+var availableDates = [];
+var calYear = 2026, calMonth = 10;
+
+fetch('manifest.json?t=' + Date.now())
+  .then(function(r){return r.json();})
+  .then(function(data){
+    availableDates = data.dates || [];
+    renderCalendar();
+  })
+  .catch(function(){
+    availableDates = ['2026-11-30'];
+    renderCalendar();
+  });
+
+window.openCalendar = function() {
+  document.getElementById('calOverlay').classList.add('active');
+  renderCalendar();
+};
+window.closeCalendar = function(e) {
+  if (!e || e.target.id === 'calOverlay') {
+    document.getElementById('calOverlay').classList.remove('active');
+  }
+};
+window.changeMonth = function(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.goToDate = function(dateStr) {
+  if (dateStr === '2026-11-30') {
+    window.location.href = 'index.html';
+  } else {
+    window.location.href = 'ai-daily-' + dateStr + '.html';
+  }
+};
+
+function renderCalendar() {
+  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
+  var firstDay = new Date(calYear, calMonth, 1).getDay();
+  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  var prevDays = new Date(calYear, calMonth, 0).getDate();
+  var html = '';
+  for (var i = firstDay - 1; i >= 0; i--) {
+    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
+  }
+  for (var d = 1; d <= daysInMonth; d++) {
+    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var cls = 'calendar-day';
+    var isAvail = availableDates.indexOf(ds) !== -1;
+    var isToday = ds === '2026-11-30';
+    if (isAvail) cls += ' available';
+    if (isToday) cls += ' today';
+    if (isAvail) {
+      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
+    } else {
+      html += '<button class="' + cls + '" disabled>' + d + '</button>';
+    }
+  }
+  var totalCells = firstDay + daysInMonth;
+  var nextPadding = (7 - (totalCells % 7)) % 7;
+  for (var j = 1; j <= nextPadding; j++) {
+    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+  })();
+  </script>
+
+</body>
+</html>
