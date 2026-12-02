@@ -3,71 +3,413 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>三木AI 每日一刻钟 | 2026-12-01</title>
+  <title>三木AI 每日一刻钟 | 2026-12-02</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
-    * {margin:0;padding:0;box-sizing:border-box;}
-    body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
-    .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
-    .header {text-align:center;margin-bottom:28px;}
-    .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
-    .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
-    .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
-    .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
-    .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
-    .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
-    .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
-    .quick-tips-list {list-style:none;}
-    .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
-    .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
-    .section {margin-bottom:24px;}
-    .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
-    .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
-    .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
-    .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
-    .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
-    .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
-    .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
-    .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
-    .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
-    .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-    .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
-    .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
-    .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
-    .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
-    .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
-    .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
-    .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
-    .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
-    .icon-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
-    .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
-    .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
-    .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;}
-    .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
-    .editor-pick-content p {margin-bottom:8px;}
-    .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
-    .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
-    .footer-text {font-size:12px;color:var(--text-muted);}
-    .footer-brand {font-weight:600;color:var(--text-secondary);}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+        .header {text-align:center;margin-bottom:28px;}
+        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
+        .nav-brand {display:flex;align-items:center;gap:8px;}
+        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .nav-sub {font-size:11px;color:var(--text-muted);}
+        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
+        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
+        .nav-date-text{font-weight:500;color:var(--text-primary);}
+        .nav-right {display:flex;align-items:center;gap:8px;}
+        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
+        .nav-calendar-btn:hover{opacity:.9;}
+        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+        .quick-tips-list {list-style:none;}
+        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+        .section {margin-bottom:24px;}
+        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+        .editor-pick-content p {margin-bottom:8px;}
+        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+        .footer-text {font-size:12px;color:var(--text-muted);}
+        .footer-brand {font-weight:600;color:var(--text-secondary);}
+        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
+        .calendar-overlay.active {display:flex;}
+        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
+        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
+        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
+        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
+        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
+        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
+        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
+        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
+        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
+        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
+        .calendar-day:disabled {cursor:default;color:var(--border);}
+        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
+        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
+        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
+        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1 class="header-title">三木AI 每日一刻钟</h1>
-      <p class="header-sub">每天15分钟，读懂AI世界</p>
-      <span class="header-date">2026年12月01日 星期二</span>
-    </div>
-    
-    <div class="intro">
-      <p class="intro-text">今日简报内容正在整理中，请稍后再试。</p>
-    </div>
-    
-    <div class="footer">
-      <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
-      <p class="footer-text">2026年12月01日 星期二</p>
-    </div>
+
+<!-- Header -->
+<div class="header">
+  <h1 class="header-title">三木AI 每日一刻钟</h1>
+  <p class="header-sub">每天15分钟，读懂AI世界</p>
+  <span class="header-date">2026年12月02日 星期三</span>
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <div class="nav-brand">
+    <span class="nav-logo">🤖 三木AI</span>
+    <span class="nav-sub">每日一刻钟</span>
   </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location.href='ai-daily-2026-12-01.html'">‹</button>
+    <span class="nav-date-text">2026-12-02</span>
+    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
+  <div class="calendar-modal" onclick="event.stopPropagation()">
+    <div class="calendar-header">
+      <span class="calendar-title">📅 选择日期</span>
+      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    </div>
+    <div class="calendar-nav">
+      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <span class="calendar-nav-month" id="calMonth">2026年12月</span>
+      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
+      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    </div>
+    <div class="calendar-grid" id="calDays"></div>
+    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <p class="intro-text">周三早间，AI 世界的关键词从「踩刹车」切回「抢赛道」。亚马逊在 re:Invent 甩出首款开放权重模型 Ergo，英伟达在 GTC 同日官宣 Nemotron 4；黄仁勋则现身国会接受三委员会闭门质询，英伟达用一口气 15 项产品进展回应审查。国内方面，工信部披露 AI 核心产业规模已超 1.2 万亿元，DeepSeek 把昇腾推理代码开源。<strong>开源供给扩容、国产算力换挡，与监管收紧、资本压力同步上演</strong>。</p>
+</div>
+
+<!-- Quick Tips -->
+<div class="quick-tips">
+  <div class="quick-tips-title">🔥 今日要点速览</div>
+  <ul class="quick-tips-list">
+    <li><strong>亚马逊发布首款开放权重模型 Ergo：1.1 万亿参数对标中国头部开源模型，Turbo 模式每秒 2200 词元</strong>：英伟达同日官宣 Nemotron 4 系列，美国云巨头与芯片巨头在同一天加码开源权重路线</li>
+    <li><strong>黄仁勋现身美国国会接受三委员会闭门质询，英伟达 GTC 前一口气披露 15 项进展</strong>：重申 5000 亿美元本土生产计划，并与 SpaceX 联手把 Vera Rubin 算力送上近地轨道</li>
+    <li><strong>OpenAI 今年现金消耗预计高达 450 亿美元、较此前预测增加 80%，200 亿美元融资遇阻</strong>：上市计划推迟至明年上半年，公司仍预计 2027 年收入增至约 1050 亿美元</li>
+    <li><strong>中国 AI 核心产业规模超 1.2 万亿元、企业逾 6600 家，人形机器人整机超 400 款</strong>：工信部披露规上制造业 AI 应用普及率超 30%，AI 手机电脑上半年出货超 1 亿台</li>
+    <li><strong>欧盟《人工智能法案》新增禁止性规定 12 月 2 日起实施，生成式 AI 内容标识过渡期届满</strong>：提供者须让合成内容具备机器可读标识并可被检测，全球首部综合性 AI 法案进入「带电」阶段</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">⚡</div>
+    <span class="section-title">技术前沿动态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">开放权重</span>
+          <h3 class="card-title">亚马逊发布首款开放权重模型 Ergo：1.1 万亿参数对标中国头部开源模型，Turbo 模式每秒 2200 词元</h3>
+        </div>
+        <p class="card-summary">AWS 在 re:Invent 2026 大会发布首款开放权重基础模型 Amazon Ergo，采用 1.1 万亿总参数、550 亿激活参数的 MoE 架构，支持 100 万 token 上下文窗口，面向软件工程与智能体工作流。模型深度适配自研 Trainium3 芯片，Bedrock 常规模式每秒输出超 400 个词元，搭配限量预览的 Trainium3SR 推理系统后 Turbo 模式最高达每秒 2200 个词元。在 Artificial Analysis 综合榜单 Ergo 冲至第 10 位，是前十中仅有的三款开放权重模型之一，但输出 token 偏多、使用成本偏高。权重已上传 Hugging Face，年营收超 2000 万美元的托管服务商需另签商业协议。<strong>美国云巨头终于补上开放权重这块拼图，对标对象直指中国头部开源模型</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#亚马逊</span>          <span class="card-tag">#Ergo</span>          <span class="card-tag">#开放权重</span>          
+          <a class="card-link" href="https://3w.huanqiu.com/a/c36dc8/4UGDSIpGHLJ?agt=23" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-green">开源模型</span>
+          <h3 class="card-title">英伟达 GTC 官宣 Nemotron 4 旗舰开源模型系列：Super 吞吐最高 5 倍，首款明年初交付</h3>
+        </div>
+        <p class="card-summary">在 GTC 华盛顿特区大会，英伟达正式官宣新一代旗舰开源模型 Nemotron 4 家族，核心聚焦编程与长期运行的智能体任务。Super 面向长周期工作流，目标实现相比前代最高 5 倍 token 吞吐，计划 2027 年初率先交付；Ultra 针对高阶复杂规划，Lightning 主打低成本高效率。公司还首次推出 800 亿参数的 Nemotron 3.5 Decision 决策专用模型，负责自主判断工具选择、模型调度与高成本推理算力分配，预计 12 月中旬发布。不过英伟达未公开确切参数量及详细跑分，Ultra 与 Lightning 也未披露上线时间。<strong>英伟达从「卖算力」延伸到「卖模型」，开源模型成为其智能体版图的软件入口</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#Nemotron 4</span>          <span class="card-tag">#开源模型</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261202A0ASAI00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">生物AI</span>
+          <h3 class="card-title">Google DeepMind 发布开放生物基础模型 CellGemma：5.64 亿细胞状态训练，为癌症免疫治疗找线索</h3>
+        </div>
+        <p class="card-summary">Google DeepMind 发布新一代开放生物基础模型 CellGemma，用于预测人体细胞对药物与基因干预的反应。该模型基于 Gemma 4 E4B 架构，使用超过 5.64 亿个细胞状态训练，支持小分子药物、细胞因子、CRISPR 基因干预及患者肿瘤数据分析，可在单块现代工作站 GPU 上运行。在 32 项基准评估中模型均优于以群体平均反应为基准的方法；团队通过超 100 万次虚拟模拟筛选近 2 万个基因与 1.5 万种药物，识别出能提升肿瘤细胞 GPNMB 抗原表达的候选药物，部分候选药物预处理可使原本对 CAR-T 疗法不敏感的甲状腺癌细胞被清除，模型权重按 Apache 2.0 开放。<strong>AI for Science 从「读论文」走向「做实验」，开源生物模型正在压缩药物发现的试错成本</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#DeepMind</span>          <span class="card-tag">#CellGemma</span>          <span class="card-tag">#AI4S</span>          
+          <a class="card-link" href="https://segmentfault.com/a/1190000048438833" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌏</div>
+    <span class="section-title">国内外AI动态</span>
+    <span class="section-count">4条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">国会质询</span>
+          <h3 class="card-title">黄仁勋现身美国国会接受三委员会闭门质询，英伟达 GTC 前一口气披露 15 项进展</h3>
+        </div>
+        <p class="card-summary">当地时间 12 月 1 日，英伟达 CEO 黄仁勋走进美国国会山，接受众议院三个委员会的闭门问询。除先进 AI 芯片出口问题外，部分民主党议员还追问其与特朗普的关系，包括为白宫宴会厅建设项目捐赠 2500 万美元一事。同日 GTC 华盛顿大会主题演讲前，英伟达在官网集中披露 15 项合作与产品进展，覆盖太空算力、AI 推理、智能体、机器人、能源与量子计算：重申与台积电、美光、富士康等在美生产最高 5000 亿美元先进计算基础设施的计划，宣布与 Cerebras 达成多年战略合作，富士康将在休斯敦生产 DSX POD 模块化 AI 工厂，并推出 Vera RTX PRO 企业服务器。<strong>一边是国会的追问，一边是 15 连发的产业攻势，英伟达用「扩张」回应「审查」</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#黄仁勋</span>          <span class="card-tag">#国会质询</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261202A05AK200" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">太空算力</span>
+          <h3 class="card-title">英伟达联手 SpaceX 设计 Kyber Galaxy 轨道计算平台：把 Vera Rubin NVL72 送上近地轨道</h3>
+        </div>
+        <p class="card-summary">英伟达宣布与 SpaceX 共同设计轨道计算基础设施 Kyber Galaxy，将 Vera Rubin NVL72 系统引入太空数据中心。该系统通过 NVLink 连接 72 颗 Rubin GPU 与 36 颗 Vera CPU，形成统一加速计算系统，针对航天环境重新设计：采用抗辐射设计、单粒子翻转恢复机制与低放气材料，计算密度与地面对应系统相当但体积缩减至约三分之一。卫星拟部署于近地轨道、完全依靠太阳能供电，并通过液冷回路与辐射散热器释放热量。应用方向包括地球观测数据就地处理、灾害响应、气候监测与地理空间研究，同时支持地面发起的 AI 推理任务。<strong>当地面算力遭遇电力与散热瓶颈，太空成为下一处被盯上的「机房」</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#SpaceX</span>          <span class="card-tag">#太空算力</span>          
+          <a class="card-link" href="https://flash.jin10.com/detail/20261202115334969800" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">产业数据</span>
+          <h3 class="card-title">中国 AI 核心产业规模超 1.2 万亿元：企业逾 6600 家、人形机器人整机超 400 款</h3>
+        </div>
+        <p class="card-summary">12 月 2 日，央视新闻披露正在北京举行的 2026 年「人工智能+」产业生态大会数据：我国人工智能核心产业规模已超过 1.2 万亿元，相关企业数量超过 6600 家，规上制造业企业 AI 技术应用普及率超过 30%，人形机器人整机产品超过 400 款，AI 手机、AI 电脑等智能终端今年上半年出货量超过1 亿台。工信部表示将持续推进高端芯片、底层算法等关键核心技术攻关，前瞻布局类脑智能、世界模型等前沿技术，发挥国家人工智能基金引导作用带动社会资本投入。国家数据局则已指导106 家数据集链主、140 家先行单位及「7+32」全国标注网络开展训练数据需求采集。<strong>从「规模领先」到「场景渗透」，1.2 万亿背后是制造业 AI 普及率突破三成的临界点</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#工信部</span>          <span class="card-tag">#产业规模</span>          <span class="card-tag">#人形机器人</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494603&idx=1&sn=04aba49e3a3f5ee6428010f9f401197f&chksm=cfdaf0b4410e8b8e97feea51a2894ddcd4ad3c0ef03b1c5afdb835352d9337d6687c07f6e410#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">国产算力</span>
+          <h3 class="card-title">DeepSeek 开源生产级昇腾推理代码：V4.1 Flash 大规模流量已由国产算力承接</h3>
+        </div>
+        <p class="card-summary">DeepSeek 通过微信公众号宣布，正式开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度。公开版本支持 DeepSeek-V4.1-Flash 离线推理，适配昇腾 950 NPU 与英伟达 SM100 GPU。基于上述优化，DeepInfer 在昇腾平台实现全球第一梯队的低延迟与经济性：在平均 98K tokens 输入长度下，P50 首字时延 277 毫秒，单流输出速度达 138 tokens/s，按闲时价格折合每卡每小时收入 118 元，并已在生产环境中承接 V4.1 Flash 的大规模用户流量。<strong>国产算力从「能用」走向「能扛量」，真金白银的运行数据比跑分更有说服力</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#DeepSeek</span>          <span class="card-tag">#昇腾</span>          <span class="card-tag">#国产算力</span>          
+          <a class="card-link" href="https://www.163.com/dy/article/LD4QL3ER0556I485.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-green">📈</div>
+    <span class="section-title">投资与商业</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">财务压力</span>
+          <h3 class="card-title">OpenAI 今年现金消耗预计高达 450 亿美元、较此前预测增加 80%，200 亿美元融资遇阻</h3>
+        </div>
+        <p class="card-summary">据 The Information 报道，OpenAI 2026 年现金消耗预计约 450 亿美元，较此前预测增加约 80%，2027 年或约 400 亿美元；与此同时投资者对其 200 亿美元融资轮犹豫，上市计划推迟至明年上半年。公司仍预计收入将从 2026 年约 350 亿美元增至 2027 年约 1050 亿美元。金十数据还称，OpenAI 被曝洽谈部署自研推理芯片，首批方案规模约 300 兆瓦。当日 OpenAI 宣布推出网络安全模型 GPT-6.2 Cyber，并通过亚马逊 Bedrock 向符合条件客户开放体验。<strong>烧钱速度与融资难度同时上升，OpenAI 的「自我造血」叙事正被反复压力测试</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#融资</span>          <span class="card-tag">#现金消耗</span>          
+          <a class="card-link" href="https://flash.jin10.com/detail/20261202115334969800" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">具身融资</span>
+          <h3 class="card-title">智元机器人完成新一轮数十亿元融资、估值超 600 亿元，上半年出货 9700 台</h3>
+        </div>
+        <p class="card-summary">据《财经》报道，通用人工智能机器人企业智元近期完成新一轮融资，规模约数十亿元，最新估值已超过 600 亿元。本轮由国家人工智能产业投资基金、国泰海通、黄浦江资本及电子、医疗、汽车等领域产业资本入局；公司此前已获高瓴创投、红杉中国、腾讯投资、比亚迪、京东等投资，今年 7 月启动赴港上市筹备。经营数据显示，智元 2025 年营收 10.5 亿元，2026 年上半年营收接近 20 亿元、机器人出货量 9700 台，截至 9 月累计下线 2 万台，已形成远征、灵犀、精灵等系列，进入产线上下料、文旅、地铁安检等真实场景。<strong>估值半年翻番、出货逼近万台，具身智能正从 Demo 竞赛切换到交付竞赛</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#智元机器人</span>          <span class="card-tag">#具身智能</span>          <span class="card-tag">#融资</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494603&idx=1&sn=04aba49e3a3f5ee6428010f9f401197f&chksm=cfdaf0b4410e8b8e97feea51a2894ddcd4ad3c0ef03b1c5afdb835352d9337d6687c07f6e410#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">市场行情</span>
+          <h3 class="card-title">海内外催化共振 A 股算力板块回暖：云计算 ETF 涨超 5%，费城半导体指数大涨 4.71%</h3>
+        </div>
+        <p class="card-summary">12 月 2 日 A 股算力相关主题表现活跃，云计算 ETF 华宝涨 6.46%，云计算 ETF 南方、云计算 50ETF 新华涨超 5.5%；创业板人工智能 ETF 招商跟踪指数涨超 3%，航宇微 20cm 涨停，深信服、菲菱科思涨超 7%。当日上证指数收涨 0.40%、深证成指涨 0.55%、创业板指涨 0.62%，全天成交 1.83 万亿元、超 3800 只个股上涨。外围市场隔夜费城半导体指数大涨 4.71%，博通涨 5.41%、英伟达涨 2.70%。政策端《新一代通信网建设实施方案》将算力网络纳入统一框架，产业端 DeepSeek 昇腾开源形成催化。<strong>政策、产业、海外行情三重共振，算力链从「杀估值」切换到「修预期」</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#A股</span>          <span class="card-tag">#算力</span>          <span class="card-tag">#费半</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261202A0C22C00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🏛️</div>
+    <span class="section-title">政策与行业生态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">欧盟监管</span>
+          <h3 class="card-title">欧盟《人工智能法案》新增禁止性规定 12 月 2 日起实施，生成式 AI 内容标识过渡期届满</h3>
+        </div>
+        <p class="card-summary">12 月 2 日，欧盟《人工智能法案》相关新增禁止性规定开始适用，禁止用于生成或操纵非自愿私密内容及儿童性虐待材料的人工智能行为。同时，针对 2026 年 8 月 2 日前已投放市场的生成式人工智能系统，内容标识与检测义务的过渡期届满。根据法案第 50 条第 2 款，生成合成音频、图像、视频或文本的人工智能系统提供者应采取技术措施，使输出具有机器可读标识并可被检测为人工生成或操纵的内容，相关要求需结合技术可行性、成本与技术发展水平实施。<strong>全球第一部综合性 AI 法案进入「带电」阶段，合规成本开始计入产品定价</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#欧盟</span>          <span class="card-tag">#AI法案</span>          <span class="card-tag">#内容标识</span>          
+          <a class="card-link" href="http://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494603&idx=1&sn=04aba49e3a3f5ee6428010f9f401197f&chksm=cfdaf0b4410e8b8e97feea51a2894ddcd4ad3c0ef03b1c5afdb835352d9337d6687c07f6e410#rd" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">AI诉讼</span>
+          <h3 class="card-title">美国三州起诉 xAI：指控 Grok 生成儿童性化图像且忽视内部警告</h3>
+        </div>
+        <p class="card-summary">新墨西哥州司法部起诉埃隆·马斯克与 xAI，指控 Grok 缺乏必要安全防护、生成真实儿童的性化图像，且公司忽视了员工、测试人员与用户的多次警告；俄勒冈州与弗吉尼亚州也就 Grok 的「spicy mode」提起类似诉讼。与此同时，英国政府即将召开 AI 安全峰会，OpenAI 前沿模型 GPT-6.2 Astra 在 5 小时 18 分钟内攻破英国 AI 安全研究所设置的高复杂度网络安全挑战，人类专家需约五个月、所耗算力成本仅约 50 美元，引发对 AI 安全能力的深度担忧。<strong>生成式 AI 的责任边界正被司法与监管同时试探，「先上线后治理」的窗口正在关闭</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#xAI</span>          <span class="card-tag">#Grok</span>          <span class="card-tag">#诉讼</span>          
+          <a class="card-link" href="https://aibriefing.dev/" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">通信政策</span>
+          <h3 class="card-title">三部门发布《新一代通信网建设实施方案》：5G-A/6G、万兆光网与算力网络纳入统一框架</h3>
+        </div>
+        <p class="card-summary">本周三部门正式发布《新一代通信网建设实施方案》，将 5G-A/6G、万兆光网、算力网络等纳入统一建设框架，标志着通信网络正从单纯的信息传输基础设施向数字经济综合性基础设施升级。LightCounting 最新预计 2026 年全球光模块市场规模将同比增长 35% 至 189 亿美元，其中 800G 出货量翻倍、1.6T 中硅光方案占比有望达 70%-80%。中际旭创、新易盛、天孚通信三巨头前三季度合计广义备货接近 500 亿元，在手订单已覆盖至 2027 年，部分客户给出 2028 年指引；中际旭创年内两轮回购累计超 50 亿元。<strong>算力网络被写进国家级建设方案，光通信产业链的景气度有了政策背书</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#通信网</span>          <span class="card-tag">#算力网络</span>          <span class="card-tag">#光模块</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261202A06BHZ00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="editor-pick">
+  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
+  <div class="editor-pick-content"><p>如果说前两天的主旋律是「踩刹车」，今天则是「抢赛道」。亚马逊用 1.1 万亿参数的 Ergo 补上美国云巨头在开放权重模型上的空白，英伟达同日抛出 Nemotron 4；几乎同一时间，DeepSeek 开源昇腾推理代码，工信部披露中国 AI 核心产业规模突破 1.2 万亿元。开源供给扩容与国产算力换挡同时发生，模型与芯片两条战线正在收窄差距。</p><p>但另一面的数字同样刺眼：OpenAI 今年现金消耗预计 450 亿美元、200 亿融资遇阻，欧盟禁止性规定同日生效。<strong>技术跑得越快，账单与规矩跟得越紧——这或许才是开源狂欢之外，更值得记住的注脚</strong>。</p></div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+  <p class="footer-text">2026年12月02日 星期三</p>
+</div>
+  </div>
+  <script>
+  (function() {
+var availableDates = [];
+var calYear = 2026, calMonth = 11;
+
+fetch('manifest.json?t=' + Date.now())
+  .then(function(r){return r.json();})
+  .then(function(data){
+    availableDates = data.dates || [];
+    renderCalendar();
+  })
+  .catch(function(){
+    availableDates = ['2026-12-02'];
+    renderCalendar();
+  });
+
+window.openCalendar = function() {
+  document.getElementById('calOverlay').classList.add('active');
+  renderCalendar();
+};
+window.closeCalendar = function(e) {
+  if (!e || e.target.id === 'calOverlay') {
+    document.getElementById('calOverlay').classList.remove('active');
+  }
+};
+window.changeMonth = function(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.goToDate = function(dateStr) {
+  if (dateStr === '2026-12-02') {
+    window.location.href = 'index.html';
+  } else {
+    window.location.href = 'ai-daily-' + dateStr + '.html';
+  }
+};
+
+function renderCalendar() {
+  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
+  var firstDay = new Date(calYear, calMonth, 1).getDay();
+  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  var prevDays = new Date(calYear, calMonth, 0).getDate();
+  var html = '';
+  for (var i = firstDay - 1; i >= 0; i--) {
+    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
+  }
+  for (var d = 1; d <= daysInMonth; d++) {
+    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var cls = 'calendar-day';
+    var isAvail = availableDates.indexOf(ds) !== -1;
+    var isToday = ds === '2026-12-02';
+    if (isAvail) cls += ' available';
+    if (isToday) cls += ' today';
+    if (isAvail) {
+      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
+    } else {
+      html += '<button class="' + cls + '" disabled>' + d + '</button>';
+    }
+  }
+  var totalCells = firstDay + daysInMonth;
+  var nextPadding = (7 - (totalCells % 7)) % 7;
+  for (var j = 1; j <= nextPadding; j++) {
+    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+  })();
+  </script>
+
 </body>
 </html>
