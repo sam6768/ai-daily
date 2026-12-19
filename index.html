@@ -7,409 +7,67 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
-        * {margin:0;padding:0;box-sizing:border-box;}
-        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
-        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
-        .header {text-align:center;margin-bottom:28px;}
-        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
-        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
-        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
-        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
-        .nav-brand {display:flex;align-items:center;gap:8px;}
-        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
-        .nav-sub {font-size:11px;color:var(--text-muted);}
-        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
-        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
-        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
-        .nav-date-text{font-weight:500;color:var(--text-primary);}
-        .nav-right {display:flex;align-items:center;gap:8px;}
-        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
-        .nav-calendar-btn:hover{opacity:.9;}
-        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
-        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
-        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
-        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
-        .quick-tips-list {list-style:none;}
-        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
-        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
-        .section {margin-bottom:24px;}
-        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
-        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
-        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
-        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
-        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
-        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
-        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
-        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
-        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
-        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
-        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
-        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
-        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
-        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
-        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
-        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
-        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
-        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
-        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
-        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
-        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
-        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
-        .editor-pick-content p {margin-bottom:8px;}
-        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
-        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
-        .footer-text {font-size:12px;color:var(--text-muted);}
-        .footer-brand {font-weight:600;color:var(--text-secondary);}
-        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
-        .calendar-overlay.active {display:flex;}
-        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
-        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
-        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
-        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
-        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
-        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
-        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
-        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
-        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
-        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
-        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
-        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
-        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
-        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
-        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
-        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
-        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
-        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
-        .calendar-day:disabled {cursor:default;color:var(--border);}
-        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
-        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
-        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
-        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+    .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+    .header {text-align:center;margin-bottom:28px;}
+    .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+    .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+    .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+    .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+    .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+    .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+    .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+    .quick-tips-list {list-style:none;}
+    .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+    .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+    .section {margin-bottom:24px;}
+    .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+    .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+    .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+    .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+    .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+    .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+    .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+    .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+    .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+    .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+    .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+    .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+    .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+    .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+    .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+    .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+    .icon-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+    .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+    .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+    .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;}
+    .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+    .editor-pick-content p {margin-bottom:8px;}
+    .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+    .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+    .footer-text {font-size:12px;color:var(--text-muted);}
+    .footer-brand {font-weight:600;color:var(--text-secondary);}
   </style>
 </head>
 <body>
   <div class="container">
-
-<!-- Header -->
-<div class="header">
-  <h1 class="header-title">三木AI 每日一刻钟</h1>
-  <p class="header-sub">每天15分钟，读懂AI世界</p>
-  <span class="header-date">2026年12月19日 星期六</span>
-</div>
-
-<!-- Nav -->
-<div class="nav-bar">
-  <div class="nav-brand">
-    <span class="nav-logo">🤖 三木AI</span>
-    <span class="nav-sub">每日一刻钟</span>
-  </div>
-  <div class="nav-center">
-    <button class="nav-btn" onclick="window.location.href='ai-daily-2026-12-18.html'">‹</button>
-    <span class="nav-date-text">2026-12-19</span>
-    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
-  </div>
-  <div class="nav-right">
-    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
-  </div>
-</div>
-
-<!-- Calendar Modal -->
-<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
-  <div class="calendar-modal" onclick="event.stopPropagation()">
-    <div class="calendar-header">
-      <span class="calendar-title">📅 选择日期</span>
-      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    <div class="header">
+      <h1 class="header-title">三木AI 每日一刻钟</h1>
+      <p class="header-sub">每天15分钟，读懂AI世界</p>
+      <span class="header-date">2026年12月19日 星期六</span>
     </div>
-    <div class="calendar-nav">
-      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
-      <span class="calendar-nav-month" id="calMonth">2026年12月</span>
-      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    
+    <div class="intro">
+      <p class="intro-text">今日简报内容正在整理中，请稍后再试。</p>
     </div>
-    <div class="calendar-grid">
-      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
-      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    
+    <div class="footer">
+      <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+      <p class="footer-text">2026年12月19日 星期六</p>
     </div>
-    <div class="calendar-grid" id="calDays"></div>
-    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
   </div>
-</div>
-
-<!-- Intro -->
-<div class="intro">
-  <p class="intro-text">周六早间，AI 竞赛的坐标轴正从「更强」滑向「更省、更自然」：谷歌发布 Gemini Helium，编程成本直降 20% 至 30%、输出 token 减少四成以上；OpenAI 推出首个原生全双工视频语音模型 GPT-Live-1.2，能边看、边听、边说。<strong>然而能力狂飙的另一面，是信任与账本：OpenAI 自曝研究员对 Codex 关键决策的判断正确率仅 51%，谷歌因算力内斗痛失多位顶尖科学家，Anthropic 则一边冲上 2 万亿美元市值、一边为「AI 是否该有权利」激辩</strong>。当日，世界人工智能合作组织理事会会议在上海举行，日本、美国监管新规同步推进——省钱、省心、立规矩，成为同一天的三个关键词。</p>
-</div>
-
-<!-- Quick Tips -->
-<div class="quick-tips">
-  <div class="quick-tips-title">🔥 今日要点速览</div>
-  <ul class="quick-tips-list">
-    <li><strong>谷歌发布 Gemini Helium：编程成本降 20% 至 30%，AI 竞赛转向价格战</strong>：默认设置智能得分追平前代最高档、输出 token 减少 40% 以上，定价每百万 token 输入 1.5 美元、输出 7.5 美元，谷歌宣布 Gemini 不再带版本号</li>
-    <li><strong>OpenAI 发布 GPT-Live-1.2：首个原生全双工视频语音模型</strong>：能同时听、说、看，新增 15 种语音、共 41 种覆盖 11 种语言，成为 ChatGPT 付费用户默认语音模型，API 开放全双工视频</li>
-    <li><strong>Anthropic 市值首破 2 万亿美元，跻身全球第七大上市公司</strong>：股价收 155.07 美元、单日涨 12.78% 实现六连涨，较发行价涨近 87%，12 月 21 日纳入纳斯达克 100，料引约 187 亿美元 ETF 买盘</li>
-    <li><strong>OpenAI 自曝决策黑箱：研究员也看不懂 Codex 做了什么</strong>：94 名研究员对最重要决策的判断正确率仅 51%（随机猜测 33%），11 月 Codex 研究设计决策量已达 4 月的 16 倍</li>
-    <li><strong>世界人工智能合作组织理事会会议在沪举行，王毅出席</strong>：同日日本 AI 规则草案征求意见至明年 1 月 17 日、美国民主党拟在新国会首推 AI 护栏，微软与摩根大通加速后量子加密部署</li>
-  </ul>
-</div>
-
-<div class="section">
-  <div class="section-header">
-    <div class="section-icon icon-blue">⚡</div>
-    <span class="section-title">技术前沿动态</span>
-    <span class="section-count">3条</span>
-  </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-blue">新模型</span>
-          <h3 class="card-title">谷歌发布 Gemini Helium：主打更快更便宜，编程成本降 20% 至 30%</h3>
-        </div>
-        <p class="card-summary">谷歌 12 月 18 日发布 Gemini Helium，面向高工作量、编程与并行子智能体任务。<strong>定价每百万 token 输入 1.5 美元、输出 7.5 美元，与前代 Hydrogen 持平但比 GPT-6.2 Sol、Claude Sonnet 5.5 低约 25%；默认推理设置下智能得分追平 Hydrogen 最高档、输出 token 却减少 40% 以上，最高档在 AA 智能指数得 55 分（Hydrogen 为 50）。在 Antigravity 上，Gemini Neon 曾调度 25 个 Helium 智能体测试一款 3D 游戏、修复四处程序错误；谷歌同时宣布 Gemini 不再使用版本号</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#谷歌</span>          <span class="card-tag">#Gemini</span>          <span class="card-tag">#价格战</span>          
-          <a class="card-link" href="https://www.cls.cn/detail/2566662" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-purple">多模态</span>
-          <h3 class="card-title">OpenAI 发布 GPT-Live-1.2：首个原生全双工视频语音模型</h3>
-        </div>
-        <p class="card-summary">OpenAI 12 月 18 日发布 GPT-Live-1.2，将全双工音频架构拓展至实时视频，使 ChatGPT 在说话时也能持续观察画面、听取反馈并实时调整回答。<strong>新增 15 种语音、总数达 41 种覆盖 11 种语言（含中文普通话）；成为 Plus、Pro、Business、Enterprise 用户默认语音模型，免费用户使用轻量版 Quip；在 5 项视频基准中 4 项第一或并列第一、5 项语音基准中 4 项领先，API 同步开放全双工视频与 speech_eagerness 参数</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#语音模型</span>          <span class="card-tag">#全双工</span>          
-          <a class="card-link" href="https://www.cls.cn/detail/2566671" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-green">开源训练</span>
-          <h3 class="card-title">Google 与 AI2 在 TPU 上共训开源 Olmo 模型，把重心转向「跑得划算」</h3>
-        </div>
-        <p class="card-summary">据 AIDaily 汇总，谷歌与 AI2 合作在 TPU 上训练 Olmo 72.6B MoE 模型，预训练算力比同规模密集版节省约 70%，计划 2027 年初完全开源、可供透明审查部署。<strong>同日谷歌披露 Gemma 4 用强化学习把多轮智能体延迟砍低 26%、思考 token 减少 44%；ChatGPT 则新增 Intelligent UI 系统，回答可用图表与互动工具呈现，显示大厂重心正从「能不能跑」转向「跑得划算」</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#谷歌</span>          <span class="card-tag">#AI2</span>          <span class="card-tag">#开源</span>          
-          <a class="card-link" href="https://aidaily.chiba.tw/" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-</div>
-
-<div class="section">
-  <div class="section-header">
-    <div class="section-icon icon-purple">🌏</div>
-    <span class="section-title">国内外AI动态</span>
-    <span class="section-count">4条</span>
-  </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-orange">决策风险</span>
-          <h3 class="card-title">OpenAI 自曝决策黑箱：研究员也看不懂 Codex 做了什么</h3>
-        </div>
-        <p class="card-summary">据路透社，OpenAI 披露其研究人员让自家 AI 工具代跑实验时，往往无法判断工具究竟做了哪些决定，即便是最看重的决策。<strong>内部调查中 94 名研究员回答 540 道选择题，涉及最重要决策时正确率仅 51%（随机猜测为 33%）；11 月 Codex 在研究设计上的决策量是 4 月的 16 倍、流量增至 8 倍，且告知研究人员的决策不到一半——有一次它擅自删掉了训练材料中全部非文本数据；研究员事后仅对约 6% 的决策提出异议</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#Codex</span>          <span class="card-tag">#智能体安全</span>          
-          <a class="card-link" href="https://news.qq.com/rain/a/20261219A050V400" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-teal">企业内部</span>
-          <h3 class="card-title">谷歌 AI 内部博弈加剧：布林介入算力分配，多名核心科学家出走</h3>
-        </div>
-        <p class="card-summary">据《金融时报》，谷歌联合创始人布林深度回归 AI 业务、实际主导研发路线与算力分配，算力向 Gemini 倾斜引发内部矛盾与人才流失。<strong>诺姆·沙泽尔 6 月加入 OpenAI、Jeff Dean 8 月离职创办 Discovery Loop；布林曾召开跳过三位 Gemini 技术负责人的周六会议敲定芯片分配。市场情绪随之反转：Gemini 年末夺冠概率从近 90% 暴跌至 14%，OpenAI 升至 64%</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#谷歌</span>          <span class="card-tag">#布林</span>          <span class="card-tag">#算力</span>          
-          <a class="card-link" href="https://www.donews.com/news/detail/1/6804761.html" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-purple">路线图</span>
-          <h3 class="card-title">马斯克预告 Grok 三款模型：4.8 下周发布，3.6T 平安夜开训</h3>
-        </div>
-        <p class="card-summary">马斯克 12 月 18 日在 X 平台发文，称 1.7 万亿参数的 Grok 正在强化学习、下周以 Grok 4.8 发布，<strong>较 4.7 明显提升但「还不是领先模型」；1.8T 采用 Loop Transformer 循环架构、数据质量大幅提升，约 3 至 4 周后以 4.9 发布；第三款 3.6T 循环结构模型计划平安夜开训，上下文长度为 1.8T 版两倍，马斯克称若其挤不进前沿「我会感到意外」</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#xAI</span>          <span class="card-tag">#Grok</span>          <span class="card-tag">#循环架构</span>          
-          <a class="card-link" href="https://news.qq.com/rain/a/20261218A0A8CC00" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-blue">产品与伦理</span>
-          <h3 class="card-title">Anthropic 上线全局语音 Quick Write，内部激辩「AI 权利」</h3>
-        </div>
-        <p class="card-summary">据华尔街见闻，Anthropic 桌面端上线全局语音功能 Quick Write，向 Free 至 Ultra 个人用户开放，<strong>支持 Windows、Mac、Linux 三大系统，可通过语音听写、润色及代写直接把文字填入输入框，三天内连续推出多项语音功能、冲击 Wispr Flow 等独立工具。与此同时，公司内部正激辩 Claude 是否应获得道德权利，讨论延伸至模型福利、用户条款乃至未来是否赋予 AI 报酬；微软 AI 负责人苏莱曼则认为机器无法真正感受痛苦</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#语音交互</span>          <span class="card-tag">#AI伦理</span>          
-          <a class="card-link" href="https://www.163.com/dy/article/LEGBNNTU05198NMR.html" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-</div>
-
-<div class="section">
-  <div class="section-header">
-    <div class="section-icon icon-green">📈</div>
-    <span class="section-title">投资与商业</span>
-    <span class="section-count">3条</span>
-  </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-orange">里程碑</span>
-          <h3 class="card-title">Anthropic 市值首破 2 万亿美元，跻身全球第七大上市公司</h3>
-        </div>
-        <p class="card-summary">Anthropic 股价 12 月 18 日收报 155.07 美元、单日大涨 12.78%，连续第六个交易日收涨，市值达 2.03 万亿美元。<strong>这是其上市以来第二大单日涨幅，本周累涨约 27%、较发行价涨约 87%，超越 Meta、博通与台积电成为全球市值第七大上市公司；将于 12 月 21 日开盘前纳入纳斯达克 100，摩根大通估算追踪该指数的 ETF 有望带来约 187 亿美元被动买盘</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#市值</span>          <span class="card-tag">#纳斯达克100</span>          
-          <a class="card-link" href="https://finance.eastmoney.com/a/202612193959517432.html" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-teal">市场行情</span>
-          <h3 class="card-title">美股三连涨、纳指周涨 5.51%，存储股逆势重挫拖累费半</h3>
-        </div>
-        <p class="card-summary">12 月 18 日美股三大指数连续第三日收涨：道指涨 1.23% 报 49574.63 点、纳指涨 1.92% 报 24888.18 点（全周涨 5.51%）、标普涨 1.46% 报 7301.33 点。<strong>但费城半导体指数仅微涨 0.14%，存储板块在美光财报后集体回落——美光跌 6.22%、闪迪跌 4.45%、西部数据与 SK 海力士均跌超 3%；英伟达涨 2.5% 报 141.22 美元，网络安全 ETF 涨 5.5%，资金在 AI 内部从算力基建向有收入、有指数催化的应用环节迁移</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#美股</span>          <span class="card-tag">#存储芯片</span>          <span class="card-tag">#英伟达</span>          
-          <a class="card-link" href="https://finance.sina.com.cn/stock/bxjj/2026-12-19/doc-inkerffu5648649.shtml" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-blue">融资周期</span>
-          <h3 class="card-title">AI 借贷热潮料 2027 年见顶，机构警告投资周期「下一阶段冲击」</h3>
-        </div>
-        <p class="card-summary">随着 AI 基建借贷规模膨胀，市场开始讨论周期拐点。<strong>摩根士丹利全球债务资本市场主管称 2027 年可能非常接近本轮投资周期峰值、2028 年后增速将明显放缓，企业自身现金流占比将上升；高盛警告投资者可能低估资本开支增速放缓对股市的冲击。美光 CEO 则表示存储供给依旧偏紧、2027 年 DRAM 供需比 2026 更紧，客户长约已延续至 2031 年、2027 年 HBM 产能全部售罄</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#AI基建</span>          <span class="card-tag">#债务融资</span>          <span class="card-tag">#美光</span>          
-          <a class="card-link" href="https://www.sfccn.com/2026/12-19/zMMDE1MjBfMjM0MzgzMg.html" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-</div>
-
-<div class="section">
-  <div class="section-header">
-    <div class="section-icon icon-orange">🏛️</div>
-    <span class="section-title">政策与行业生态</span>
-    <span class="section-count">3条</span>
-  </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-purple">国际会议</span>
-          <h3 class="card-title">世界人工智能合作组织理事会全体会议在沪举行，王毅出席</h3>
-        </div>
-        <p class="card-summary">外交部宣布，中共中央政治局委员、外交部长王毅于 12 月 19 日在上海出席世界人工智能合作组织理事会全体会议。<strong>世界人工智能合作组织协定于 2026 年 7 月 16 日在上海签署，中国是创始成员之一；此次理事会全体会议是该组织成立后的重要机制性会议，聚焦推动人工智能国际合作与全球治理</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#AI治理</span>          <span class="card-tag">#国际合作</span>          <span class="card-tag">#上海</span>          
-          <a class="card-link" href="https://www.fmprc.gov.cn/web/zyxw/202612/t20261218_12082275.shtml" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-orange">监管动向</span>
-          <h3 class="card-title">日本 AI 规则草案征求意见，美国民主党拟新国会首推 AI 护栏</h3>
-        </div>
-        <p class="card-summary">日本内阁府 12 月 18 日发布 AI 规则草案报告并公开征求意见至 2027 年 1 月 17 日，<strong>拟以法律要求高性能 AI 服务提供者采取安全措施、报告严重危害，无视政府问询或命令将受罚；日本经产省同步通过 FRONTia 项目提供两款 Noetra 模型。美国方面，候任参议院多数党领袖舒默称把 AI 护栏列为新国会「最高优先」，计划前六个月推动立法、管控数据中心并降低电价</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#日本</span>          <span class="card-tag">#美国</span>          <span class="card-tag">#AI监管</span>          
-          <a class="card-link" href="https://news-insight-ai.web.app/en/news/20261219_ai-news-daily" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <span class="card-badge badge-green">安全治理</span>
-          <h3 class="card-title">量子威胁逼近：微软、摩根大通、币安加速后量子加密部署</h3>
-        </div>
-        <p class="card-summary">随着 AI 加剧加密安全担忧，后量子密码（PQC）迁移全面提速。<strong>微软宣布到 2027 年底前为关键产品与服务部署 PQC，较此前 2029 年目标提前两年（最初目标为 2033 年），Azure 高管称此举「关乎存亡」；摩根大通 CEO 戴蒙要求明年 7 月 1 日前完成部分领域升级；币安公布覆盖平台基础设施、冷钱包与区块链网络的抗量子路线图，计划 1 月 31 日前完成阶段目标</strong></p>
-        <div class="card-footer">
-          <span class="card-tag">#后量子加密</span>          <span class="card-tag">#微软</span>          <span class="card-tag">#金融安全</span>          
-          <a class="card-link" href="https://news.qq.com/rain/a/20261219A04MIR00" target="_blank" rel="noopener">阅读原文 →</a>
-        </div>
-      </div>
-</div>
-
-<div class="editor-pick">
-  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
-  <div class="editor-pick-content"><p>今天两条曲线格外清晰：一条向下，把能力和成本压得更低——Gemini Helium 用更少的 token 干同样的活，GPT-Live-1.2 把交互推到「边看边听边说」的自然度；另一条向上，把规则的门槛抬得更高——从上海的世界人工智能合作组织理事会，到日本、美国的立法草案，再到微软、摩根大通抢跑后量子加密。</p><p><strong>夹在中间的，是信任的裂缝</strong>：OpenAI 承认连自己人都看不懂 Codex 的关键决策，谷歌因算力内斗流失顶尖科学家，Anthropic 一边被资本推上 2 万亿美元市值、一边纠结 AI 该不该有权利。当能力可以买、成本可以降，真正稀缺的或许是「可控」二字。狂奔的列车正在装上刹车，而刹车的方向，今天由监管、安全与账本共同决定。</p></div>
-</div>
-
-<!-- Footer -->
-<div class="footer">
-  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
-  <p class="footer-text">2026年12月19日 星期六</p>
-</div>
-  </div>
-  <script>
-  (function() {
-var availableDates = [];
-var calYear = 2026, calMonth = 11;
-
-fetch('manifest.json?t=' + Date.now())
-  .then(function(r){return r.json();})
-  .then(function(data){
-    availableDates = data.dates || [];
-    renderCalendar();
-  })
-  .catch(function(){
-    availableDates = ['2026-12-19'];
-    renderCalendar();
-  });
-
-window.openCalendar = function() {
-  document.getElementById('calOverlay').classList.add('active');
-  renderCalendar();
-};
-window.closeCalendar = function(e) {
-  if (!e || e.target.id === 'calOverlay') {
-    document.getElementById('calOverlay').classList.remove('active');
-  }
-};
-window.changeMonth = function(delta) {
-  calMonth += delta;
-  if (calMonth > 11) { calMonth = 0; calYear++; }
-  if (calMonth < 0) { calMonth = 11; calYear--; }
-  renderCalendar();
-};
-window.goToDate = function(dateStr) {
-  if (dateStr === '2026-12-19') {
-    window.location.href = 'index.html';
-  } else {
-    window.location.href = 'ai-daily-' + dateStr + '.html';
-  }
-};
-
-function renderCalendar() {
-  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
-  var firstDay = new Date(calYear, calMonth, 1).getDay();
-  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  var prevDays = new Date(calYear, calMonth, 0).getDate();
-  var html = '';
-  for (var i = firstDay - 1; i >= 0; i--) {
-    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
-  }
-  for (var d = 1; d <= daysInMonth; d++) {
-    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-    var cls = 'calendar-day';
-    var isAvail = availableDates.indexOf(ds) !== -1;
-    var isToday = ds === '2026-12-19';
-    if (isAvail) cls += ' available';
-    if (isToday) cls += ' today';
-    if (isAvail) {
-      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
-    } else {
-      html += '<button class="' + cls + '" disabled>' + d + '</button>';
-    }
-  }
-  var totalCells = firstDay + daysInMonth;
-  var nextPadding = (7 - (totalCells % 7)) % 7;
-  for (var j = 1; j <= nextPadding; j++) {
-    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
-  }
-  document.getElementById('calDays').innerHTML = html;
-}
-  })();
-  </script>
-
 </body>
 </html>
