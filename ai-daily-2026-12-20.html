@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三木AI 每日一刻钟 | 2026-12-20</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+        .header {text-align:center;margin-bottom:28px;}
+        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
+        .nav-brand {display:flex;align-items:center;gap:8px;}
+        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .nav-sub {font-size:11px;color:var(--text-muted);}
+        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
+        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
+        .nav-date-text{font-weight:500;color:var(--text-primary);}
+        .nav-right {display:flex;align-items:center;gap:8px;}
+        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
+        .nav-calendar-btn:hover{opacity:.9;}
+        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+        .quick-tips-list {list-style:none;}
+        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+        .section {margin-bottom:24px;}
+        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+        .editor-pick-content p {margin-bottom:8px;}
+        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+        .footer-text {font-size:12px;color:var(--text-muted);}
+        .footer-brand {font-weight:600;color:var(--text-secondary);}
+        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
+        .calendar-overlay.active {display:flex;}
+        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
+        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
+        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
+        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
+        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
+        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
+        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
+        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
+        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
+        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
+        .calendar-day:disabled {cursor:default;color:var(--border);}
+        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
+        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
+        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
+        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1 class="header-title">三木AI 每日一刻钟</h1>
+  <p class="header-sub">每天15分钟，读懂AI世界</p>
+  <span class="header-date">2026年12月20日 星期日</span>
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <div class="nav-brand">
+    <span class="nav-logo">🤖 三木AI</span>
+    <span class="nav-sub">每日一刻钟</span>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location.href='ai-daily-2026-12-19.html'">‹</button>
+    <span class="nav-date-text">2026-12-20</span>
+    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
+  <div class="calendar-modal" onclick="event.stopPropagation()">
+    <div class="calendar-header">
+      <span class="calendar-title">📅 选择日期</span>
+      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    </div>
+    <div class="calendar-nav">
+      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <span class="calendar-nav-month" id="calMonth">2026年12月</span>
+      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
+      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    </div>
+    <div class="calendar-grid" id="calDays"></div>
+    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <p class="intro-text">周日早间，AI 世界在同一天踩下油门与刹车：Anthropic 开源编程语言 Rattle，试图用数学证明 AI 写下的每一行代码直到机器字节都正确；却又宣布从下一代 Opus 起限制 Claude 参与大模型预训练研究，把「研究能力」收归内部。<strong>旗舰推进放缓，具身智能与中杯模型接棒登场</strong>：Thinking Machines 放出能边听、边看、边动手的 Inkling Interaction，北京人形一次交付量产轮式机器人天轶3.0与三项具身模型。资本侧冷热分化——红杉中国出手腰斩，海外一笔具身融资却高达 15 亿美元。狂飙与克制之间，AI 正寻找新的平衡点。</p>
+</div>
+
+<!-- Quick Tips -->
+<div class="quick-tips">
+  <div class="quick-tips-title">🔥 今日要点速览</div>
+  <ul class="quick-tips-list">
+    <li><strong>Anthropic 开源 Rattle：一门把验证焊死到机器码的编程语言</strong>：类 Rust 依赖类型语言，端到端形式化验证可延伸到 x86 可执行文件字节；内置证明助手 AnTT 重检 Mathlib 逾 23 万条定理，上线数小时斩获 7000 star</li>
+    <li><strong>Thinking Machines 发布 Inkling Interaction：边听边看边动手</strong>：穆拉蒂团队 410B 实时交互模型，靠分叉并行解码在对话中调度后台智能体；语音对话指数 87.4 登顶，首音响应 0.55 秒、实时同传延迟不到 3 秒</li>
+    <li><strong>北京人形发布天轶3.0：量产轮式机器人 + 三大具身模型</strong>：面向工业制造、物流仓储，单臂负载 11kg、无故障工作千小时级；同步推出 Pelican-VL 3.0 等三模型，并启动 5 年 30 亿元「共生计划」</li>
+    <li><strong>Anthropic 给 Claude 划下预训练禁区，引发科学自由之争</strong>：自下一代 Opus 起限制 Claude 参与 LLM 预训练研究，内部模型豁免、下一次大型预训练至少推迟 6 周；社区反弹强烈，批评帖获 1571 赞</li>
+    <li><strong>具身智能融资冷热分化：红杉中国出手腰斩，海外单笔 15 亿美元</strong>：红杉中国年内具身投资从 17 次降至 7 次、月均降 51%；同期 Physical Intelligence 完成逾 15 亿美元融资、估值升至 206 亿美元</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">⚡</div>
+    <span class="section-title">技术前沿动态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">新语言</span>
+          <h3 class="card-title">Anthropic 开源 Rattle：一门把验证焊死到机器码的编程语言</h3>
+        </div>
+        <p class="card-summary">Anthropic 于当地时间 12 月 17 日在 GitHub 开源类 Rust 的依赖类型语言 Rattle（Apache 2.0），12 月 19 日引爆开发者社区、上线数小时斩获约 7000 star。<strong>它面向内核、驱动、运行时等底层场景，目标是把正确性证明延伸到 x86-64 Linux 可执行文件的每一个字节：默认保证内存安全，函数可通过 requires / ensures 挂上数学契约；内置证明助手 AnTT 约 6 分钟重检 Lean Mathlib 逾 23 万条定理，并跑通了借助 Claude 完成的广义黎曼猜想 1.4GB 证明项。仓库自带 x86 与 Linux 形式化模型，能从复位启动 4 核 Linux 并运行 GCC、Python、nginx。官方明确标注：研究预览版、不维护、未经安全审计、不可用于生产</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#形式化验证</span>          <span class="card-tag">#编程语言</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261219A09QQ400" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">实时交互</span>
+          <h3 class="card-title">Thinking Machines 发布 Inkling Interaction：边听、边看、边说、边动手</h3>
+        </div>
+        <p class="card-summary">前 OpenAI CTO 穆拉蒂团队推出 Inkling 2 系列实时多模态模型 Inkling Interaction，总参约 410B、激活约 11.6B，开放 Playground 与 API 候补申请。<strong>其辨识度在于「分叉并行解码」：模型在 200 毫秒帧里只花一个调用 token，就从当前上下文分出后台分支去搜索、调工具或启动长任务，结果再并回主流，全程不停说话；音频 token 率从 20Hz 减半至 10Hz。Artificial Analysis 语音对话指数独立模式 86.9、挂载后端 87.4 登顶，首音响应约 0.55 秒、实时同传延迟不到 3 秒，远低于 Gemini 4 Live 等竞品的 25 秒以上</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Thinking Machines</span>          <span class="card-tag">#实时交互</span>          <span class="card-tag">#并行解码</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261218A0EGQW00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-green">具身智能</span>
+          <h3 class="card-title">北京人形发布天轶3.0量产轮式机器人，同步推出三大具身模型与30亿共生计划</h3>
+        </div>
+        <p class="card-summary">12 月 19 日，北京人形机器人创新中心在「万物·生」全球生态伙伴大会发布量产级通用轮式人形机器人天轶3.0，面向工业制造、物流仓储、电力运检。<strong>该机单臂负载 11kg、全空间作业覆盖 2 米、平均无故障工作达千小时级，配套开箱即用的开物工具链与自主标定方案；CTO 唐剑同步发布 Pelican-VL 3.0、TG-WGI、Pelican-Unify 2.0 三项技术，后者已在五大榜单登顶、TG-WGI 登顶英伟达 RoboLab。CEO 熊友军宣布未来 5 年投入 30 亿元「共生计划」，覆盖产业、学术、开发者、标准四大圈层</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#北京人形</span>          <span class="card-tag">#天轶3.0</span>          <span class="card-tag">#共生计划</span>          
+          <a class="card-link" href="https://www.ithome.com/1/044/595.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌏</div>
+    <span class="section-title">国内外AI动态</span>
+    <span class="section-count">4条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">研究禁区</span>
+          <h3 class="card-title">Anthropic 给 Claude 划下预训练禁区，引发科学自由之争</h3>
+        </div>
+        <p class="card-summary">Anthropic 12 月 18 日发布《Expanding our safeguards on AI research》宣布扩大 Claude 在 AI 研究上的安全护栏。<strong>从下一代 Opus 起，将默认拦截所有规模的 LLM 预训练数据、分词器、架构、优化器与缩放研究请求，被拦后回落到旧模型、API 可手动开启；Claude Fable 5.2 常驻限制模型自身的前沿研发知识，目标是公开发布模型在这项能力上不超过 Opus 5.5，内部研究模型不受限。下一次大型预训练至少推迟 6 周、新前沿模型先等 14 天再做能力研究，并建议全行业设 60 至 90 天等待期。社区反弹强烈，相关 HN 帖 743 条评论超过赞数，指责其威胁科学自由的帖子获 1571 赞</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#AI安全</span>          <span class="card-tag">#研究争议</span>          
+          <a class="card-link" href="https://www.cls.cn/detail/2566897" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">安全争议</span>
+          <h3 class="card-title">前研究员指控 OpenAI 与 Anthropic 为竞赛放松安全标准</h3>
+        </div>
+        <p class="card-summary">据 The Decoder 等媒体报道，一批前研究员公开指控 OpenAI 与 Anthropic 为在 AI 竞赛中抢占先机而放松安全标准。<strong>这是罕见的公开吹哨人叙述，直指头部实验室以竞争优势为由牺牲安全，可能动摇行业自律的公信力；该指控与 Anthropic 同日收紧预训练研究的动作形成微妙对照——一边是主动收权，一边是质疑「收权是否来得太晚」。相关讨论当日集中登上开发者社区热榜，成为围绕前沿模型治理的又一焦点</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#AI安全</span>          <span class="card-tag">#吹哨人</span>          <span class="card-tag">#行业自律</span>          
+          <a class="card-link" href="https://radar.aitoolnet.com/" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">本体突破</span>
+          <h3 class="card-title">众擎 T800 完成全球首例量产版人形机器人三周空翻</h3>
+        </div>
+        <p class="card-summary">12 月 19 日，众擎机器人宣布量产版人形机器人 T800 完成「全球首例三周空翻特技」，原地腾空翻转三周共 1080 度后落地。<strong>T800 身高 1.73 米、自重 75 至 85 公斤，采用航空级镁铝合金一体压铸机身，关节峰值扭矩 450N·m、瞬间峰值功率 14000W，配 360° 全向激光雷达与多维感知灵巧手；创始人赵同阳称该动作「全球无第二家」，主要考验关节爆发力与整机控制稳定性。该机 2025 年 12 月发布、定价 18 万元起，2026 年 12 月 16 日实现批量下线</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#众擎机器人</span>          <span class="card-tag">#人形机器人</span>          <span class="card-tag">#运动控制</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261219A08FW900" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">底层效率</span>
+          <h3 class="card-title">DeepSeek 首次公开 3FS 系统论文：日均服务超 100 万亿 Token</h3>
+        </div>
+        <p class="card-summary">DeepSeek 更新自研开源分布式文件系统 3FS，GitHub 默认分支迁移至 vnext，并首次发布 15 页系统论文。<strong>论文披露其日均服务超过 100 万亿 Token，多套集群合计存储约 1 EiB，其中 100 PiB 专用于推理 KV 缓存；V4-Pro 一周缓存命中率平均达 97.6%。新版引入纠删码与专用推理缓存客户端，以更低硬盘开销支撑训练与在线推理，把竞争拉回存储与推理效率的底层</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#DeepSeek</span>          <span class="card-tag">#3FS</span>          <span class="card-tag">#推理效率</span>          
+          <a class="card-link" href="https://www.ithome.com/" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-green">📈</div>
+    <span class="section-title">投资与商业</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">融资冷热</span>
+          <h3 class="card-title">具身智能融资冷热分化：红杉中国出手腰斩，海外单笔 15 亿美元</h3>
+        </div>
+        <p class="card-summary">据虎嗅统计，国内具身智能融资明显降温：红杉中国年内出手从 17 次降至 7 次、月均下降 51%，深创投 7 至 11 月月均频次下降 60%。<strong>头部虹吸仍在——上半年融资前 20 名合计约 452.75 亿元、占总额 66.7%；资金正从「具身大脑 / 世界模型」转向已有本体与真实场景的公司。与之对照，海外大额融资仍在继续：11 月 Agile Robots 与 Genesis AI 各披露 5 亿美元，12 月 16 日 Physical Intelligence 完成逾 15 亿美元融资、估值升至 206 亿美元。业内解读为中外产业阶段错位：硅谷胜在「大脑」，中国在本体、小脑与量产上领先</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#具身智能</span>          <span class="card-tag">#融资</span>          <span class="card-tag">#产业分化</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20261220A051AN00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">早期融资</span>
+          <h3 class="card-title">AI 蛋白质工程公司生鹜医药完成超亿元种子轮融资</h3>
+        </div>
+        <p class="card-summary">上海生鹜医药科技有限公司宣布完成超亿元人民币种子轮融资，由启明创投领投，元禾控股、本草资本、医睿星资本、孚腾资本等跟投。<strong>公司由天鹜科技孵化成立，本轮资金将用于推进创新药管线研发、强化跨学科团队、持续提升 AI 蛋白质工程能力并拓展全球产业合作，融资后天鹜科技仍为控股股东。同赛道此前已有英伟达与礼来 10 亿美元投入、字节新生实验室 2.9 亿美元等动作，AI for Science 正成为资本密集布局的新战场</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#AI制药</span>          <span class="card-tag">#种子轮</span>          <span class="card-tag">#AI for Science</span>          
+          <a class="card-link" href="https://www.cls.cn/" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">华尔街观点</span>
+          <h3 class="card-title">摩根大通、富国银行首次覆盖 Anthropic，预测 2031 年营收或超 1 万亿美元</h3>
+        </div>
+        <p class="card-summary">据 TechCrunch，摩根大通与富国银行均启动对 Anthropic 的覆盖，给出增持（overweight）评级。<strong>相关报告预测 Anthropic 到 2031 年可能产生超过 1 万亿美元的年度营收，与公司对 AI 发展主动「踩刹车」的谨慎姿态形成鲜明反差。华尔街押注的是加速扩张，而 Anthropic 一边限制前沿研究外溢、一边把下一次大型预训练推迟至少六周——这种「实验室减速、资本加速」的张力，成为观察 AI 商业化节奏的重要切口</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#华尔街</span>          <span class="card-tag">#商业化</span>          
+          <a class="card-link" href="https://news-insight-ai.web.app/en/news/20261220_ai-news-daily" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🏛️</div>
+    <span class="section-title">政策与行业生态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">国际治理</span>
+          <h3 class="card-title">王毅发布中方支持世界人工智能合作组织六项务实举措</h3>
+        </div>
+        <p class="card-summary">12 月 19 日，中共中央政治局委员、外交部长王毅在上海出席世界人工智能合作组织理事会全体会议时表示，中国政府将为合作组织开展工作提供全力支持。<strong>六项举措包括：协助成员国就发展战略与政策法规交流；支持成员国部署训练主权大模型、建设高质量语料库、共建开源生态；为成员国 AI 发展提供融资和援助；优先提供 AI 专题研修名额；推动气象智能预警方案「妈祖」优先在成员国落地；帮助成员国应对 AI 安全风险。会议审议通过理事会议事规则等文件并任命首任秘书长陈杰，标志该组织正式实体化运行</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#AI治理</span>          <span class="card-tag">#国际合作</span>          <span class="card-tag">#上海</span>          
+          <a class="card-link" href="https://www.cls.cn/detail/2566897" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">地方法规</span>
+          <h3 class="card-title">香港拟修订私隐条例：引入强制通报、行政罚款与自动化决策规管</h3>
+        </div>
+        <p class="card-summary">香港特区政府 12 月 16 日向立法会提交《个人资料（私隐）条例》六大修订方向，直面人工智能时代的治理挑战。<strong>修订拟将符合门槛的资料外泄事故纳入 48 小时强制通报机制，违者最高罚款 800 万港元或本地营业额一成，并将第三方服务商纳入直接规管；同时针对代理式 AI 带来的自动化决策风险，引入相应规管机制。今年首 11 个月香港私隐专员公署接获 345 宗资料外泄通报、同比增 53%，其中黑客入侵个案增逾一倍。评论指出，AI 治理不应止于私隐保护，还须按风险级别建立分层治理机制</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#中国香港</span>          <span class="card-tag">#数据合规</span>          <span class="card-tag">#AI监管</span>          
+          <a class="card-link" href="https://bau.com.hk/web/article/1583785866652119040/web/content_1583785866652119040.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-green">就业影响</span>
+          <h3 class="card-title">报告：美国今年约 14 万人因 AI 失去工作，同比增长 160%</h3>
+        </div>
+        <p class="card-summary">市场调查机构 Challenger, Gray & Christmas 发布报告显示，2026 年 11 月美国因 AI 裁员 20992 人、占当月裁员总数 28%。<strong>1 至 11 月美国因 AI 削减 142393 个岗位、约占裁员总数 21%，同比增长 160%。分行业看，消费品行业 11 月裁员 16807 人创 2012 年以来单月最高，保险业裁员 5711 人创有记录以来单月新高；科技行业 11 月裁员 6949 人同比降 44%，但年内累计仍达 178450 人居各行业之首。随着 AI 就业进入政策关切视野，「降本账」之外的转岗账、培训账与社会责任账正被反复提起</strong></p>
+        <div class="card-footer">
+          <span class="card-tag">#AI就业</span>          <span class="card-tag">#美国</span>          <span class="card-tag">#社会影响</span>          
+          <a class="card-link" href="https://www.163.com/dy/article/LEI08CES0511CMF5.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="editor-pick">
+  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
+  <div class="editor-pick-content"><p>今天最耐人寻味的一幕，是同一家公司同时踩下油门与刹车。Anthropic 开源 Rattle，用依赖类型和形式化验证为 AI 生成的代码兜底，把「验证」而非「生成」推上新的瓶颈；转头又宣布下一代 Opus 将拒绝为外部用户做大模型预训练研究，把前沿能力收归自家实验室。</p><p><strong>这不是简单的保守，而是一次对「谁能决定研究边界」的重新划线</strong>——批评者说它威胁科学自由，支持者说它是必要的安全护栏。与此同时，旗舰模型集体放缓，中杯模型与具身智能接过增长棒：Inkling Interaction 把交互内建进模型，天轶3.0 把机器人从演示推向工厂。资本却在退潮，红杉中国出手腰斩，只有头部还能拿到天价支票。当能力扩张的油门踩到底，方向盘该由谁握，成了今天所有新闻背后的共同问题。</p></div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+  <p class="footer-text">2026年12月20日 星期日</p>
+</div>
+  </div>
+  <script>
+  (function() {
+var availableDates = [];
+var calYear = 2026, calMonth = 11;
+
+fetch('manifest.json?t=' + Date.now())
+  .then(function(r){return r.json();})
+  .then(function(data){
+    availableDates = data.dates || [];
+    renderCalendar();
+  })
+  .catch(function(){
+    availableDates = ['2026-12-20'];
+    renderCalendar();
+  });
+
+window.openCalendar = function() {
+  document.getElementById('calOverlay').classList.add('active');
+  renderCalendar();
+};
+window.closeCalendar = function(e) {
+  if (!e || e.target.id === 'calOverlay') {
+    document.getElementById('calOverlay').classList.remove('active');
+  }
+};
+window.changeMonth = function(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.goToDate = function(dateStr) {
+  if (dateStr === '2026-12-20') {
+    window.location.href = 'index.html';
+  } else {
+    window.location.href = 'ai-daily-' + dateStr + '.html';
+  }
+};
+
+function renderCalendar() {
+  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
+  var firstDay = new Date(calYear, calMonth, 1).getDay();
+  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  var prevDays = new Date(calYear, calMonth, 0).getDate();
+  var html = '';
+  for (var i = firstDay - 1; i >= 0; i--) {
+    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
+  }
+  for (var d = 1; d <= daysInMonth; d++) {
+    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var cls = 'calendar-day';
+    var isAvail = availableDates.indexOf(ds) !== -1;
+    var isToday = ds === '2026-12-20';
+    if (isAvail) cls += ' available';
+    if (isToday) cls += ' today';
+    if (isAvail) {
+      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
+    } else {
+      html += '<button class="' + cls + '" disabled>' + d + '</button>';
+    }
+  }
+  var totalCells = firstDay + daysInMonth;
+  var nextPadding = (7 - (totalCells % 7)) % 7;
+  for (var j = 1; j <= nextPadding; j++) {
+    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+  })();
+  </script>
+
+</body>
+</html>
