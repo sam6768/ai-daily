@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三木AI 每日一刻钟 | 2026-12-29</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+        .header {text-align:center;margin-bottom:28px;}
+        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
+        .nav-brand {display:flex;align-items:center;gap:8px;}
+        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .nav-sub {font-size:11px;color:var(--text-muted);}
+        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
+        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
+        .nav-date-text{font-weight:500;color:var(--text-primary);}
+        .nav-right {display:flex;align-items:center;gap:8px;}
+        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
+        .nav-calendar-btn:hover{opacity:.9;}
+        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+        .quick-tips-list {list-style:none;}
+        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+        .section {margin-bottom:24px;}
+        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+        .editor-pick-content p {margin-bottom:8px;}
+        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+        .footer-text {font-size:12px;color:var(--text-muted);}
+        .footer-brand {font-weight:600;color:var(--text-secondary);}
+        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
+        .calendar-overlay.active {display:flex;}
+        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
+        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
+        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
+        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
+        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
+        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
+        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
+        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
+        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
+        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
+        .calendar-day:disabled {cursor:default;color:var(--border);}
+        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
+        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
+        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
+        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1 class="header-title">三木AI 每日一刻钟</h1>
+  <p class="header-sub">每天15分钟，读懂AI世界</p>
+  <span class="header-date">2026年12月29日 星期二</span>
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <div class="nav-brand">
+    <span class="nav-logo">🤖 三木AI</span>
+    <span class="nav-sub">每日一刻钟</span>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location.href='ai-daily-2026-12-28.html'">‹</button>
+    <span class="nav-date-text">2026-12-29</span>
+    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
+  <div class="calendar-modal" onclick="event.stopPropagation()">
+    <div class="calendar-header">
+      <span class="calendar-title">📅 选择日期</span>
+      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    </div>
+    <div class="calendar-nav">
+      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <span class="calendar-nav-month" id="calMonth">2026年12月</span>
+      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
+      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    </div>
+    <div class="calendar-grid" id="calDays"></div>
+    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <p class="intro-text">年末最后一周，AI 的关键词从「跑分」转向「边界」：国内，《中华人民共和国人工智能法（草案）》提请全国人大常委会初次审议，共 <strong>6 章 81 条</strong>；海外，美国芯片出口管制新法以「不签署、自动成法」落地，新加坡对涉英伟达服务器转移提起刑事控状。技术侧，腾讯混元发布物理世界智能体 Hypa、Kimi K3.2 Flash API 上线，摩尔线程今日在 MDC 2026 亮出新一代旗舰 GPU；商业侧却同步降温——OpenAI 四季度营收落后内部目标近 20%、单季烧钱 135 亿美元，前员工诉讼与 305 名科学家公开信把安全治理再次推上前台。能力向物理世界伸展的同时，规则与账本也在同时收紧。</p>
+</div>
+
+<!-- Quick Tips -->
+<div class="quick-tips">
+  <div class="quick-tips-title">🔥 今日要点速览</div>
+  <ul class="quick-tips-list">
+    <li><strong>中国人工智能法草案提请初次审议：共 6 章 81 条，建立全生命周期安全风险防治体系</strong>：12 月 28 日提请十四届全国人大常委会第二十六次会议初审，明确国家人工智能协调机制、分级分类动态监管及对关键人工智能的特别规定，草案全文尚未公开</li>
+    <li><strong>OpenAI 四季度营收不及内部目标近 20%，单季烧钱 135 亿美元，1.25 万亿估值承压</strong>：年化营收自夏季约 500 亿美元后停滞，企业业务落后目标 42%；布罗克曼要求把重心从用户规模转向营收与效率，目标 2027 年上半年 IPO</li>
+    <li><strong>腾讯混元发布物理世界智能体 Hypa，Kimi K3.2 Flash API 上线并支持 5 档推理强度</strong>：Hy4-Hypa 让通用智能体理解并执行真实机器人操作任务；K3.2 Flash 输入 2 元/输出 8 元每百万 Token、命中缓存仅 0.04 元，已适配昇腾 950DT 与真武 890</li>
+    <li><strong>摩根级监管同日收紧：美国芯片出口管制法不签字自动成法，新加坡控告 Megaspeed 涉 1.62 亿美元服务器</strong>：S.6088 涵盖 AI 芯片分级许可、位置核验与云端远程访问许可；新加坡就 576 台含英伟达芯片服务器正式提起两项犯罪所得转移控状</li>
+    <li><strong>中国大模型周调用量 183.12 万亿 Token，连续 35 周超美国；南京启动首批词元券兑付</strong>：OpenRouter 上周全球总调用 280 万亿 Token 环比降 9.09%；南京词元券支持模型训练、推理与智能产品开发，单个主体最高补贴 500 万元</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🔬</div>
+    <span class="section-title">技术前沿动态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">具身智能</span>
+          <h3 class="card-title">腾讯混元发布物理世界智能体 Hypa：基于 Hy4 训练 Hy4-Hypa，让通用智能体操控机器人</h3>
+        </div>
+        <p class="card-summary">腾讯混元公布物理世界智能体研究成果 Hypa（Hunyuan Physical Agent），探索将通用 AI 智能体从数字世界拓展到物理世界。<strong>团队基于 Hy4 基座模型训练出专门面向机器人操作的 Hy4-Hypa 模型，使智能体不只停留在聊天、写代码，还能理解并执行真实世界中的操作任务。</strong>这标志着国内大厂把「通用智能体 + 具身执行」从概念推向模型层落地，与近期 VLA 路线反思形成对照——具身智能的竞争焦点正从单一动作模型转向具备泛化理解能力的物理世界智能体</p>
+        <div class="card-footer">
+          <span class="card-tag">#腾讯混元</span>          <span class="card-tag">#Hypa</span>          <span class="card-tag">#具身智能</span>          
+          <a class="card-link" href="https://www.ithome.com/1/048/787.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">模型接口</span>
+          <h3 class="card-title">Kimi K3.2 Flash 模型 API 正式上线：5 档推理强度，输入 2 元/输出 8 元每百万 Token</h3>
+        </div>
+        <p class="card-summary">月之暗面宣布首款 Flash 模型 Kimi K3.2 Flash 的 API 正式上线 Kimi 开放平台，支持 low、medium、high、xhigh 与 max 共 5 档 reasoning_effort，开发者可按任务难度在速度、成本与效果间取舍。<strong>模型支持 100 万 Token 上下文、原生图片与视频输入，每百万 Token 输入 2 元、输出 8 元，命中缓存输入仅 0.04 元（为输入价的 2%），并已完成对华为昇腾 950DT、平头哥真武 890 等国产芯片的优化适配。</strong>面向日常高频与低延迟场景，把轻量模型的性价比与可控性进一步细化</p>
+        <div class="card-footer">
+          <span class="card-tag">#Kimi</span>          <span class="card-tag">#K3.2 Flash</span>          <span class="card-tag">#API 定价</span>          
+          <a class="card-link" href="https://www.ithome.com/1/048/778.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">开放权重</span>
+          <h3 class="card-title">英伟达被曝研发 2 万亿参数 Nemotron 旗舰模型，预计 2027 年发布</h3>
+        </div>
+        <p class="card-summary">英伟达预训练研究员乔治·格里戈列夫在一段采访中透露，公司正在研发一款 2 万亿参数的旗舰级 Nemotron 大模型，预计 2027 年发布。<strong>英伟达近年持续加码开放权重模型，若该旗舰如期推出，将成为开放生态中参数规模最大的选手之一。</strong>需要说明的是，该消息目前来自研究人员采访说法，英伟达尚未正式官宣，参数规模、许可条款与发布时间仍存变数；但结合英伟达此前在 Nemotron 系列上的连续投入，其意图把开放权重模型与自身算力平台更紧密绑定的方向已经相当清晰</p>
+        <div class="card-footer">
+          <span class="card-tag">#英伟达</span>          <span class="card-tag">#Nemotron</span>          <span class="card-tag">#开放权重</span>          
+          <a class="card-link" href="https://www.ithome.com/1/048/780.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌐</div>
+    <span class="section-title">国内外AI动态</span>
+    <span class="section-count">4条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">安全审计</span>
+          <h3 class="card-title">Anthropic「Project Glasswing」用未公开 Claude Mythos 累计找出逾 13.45 万个软件漏洞</h3>
+        </div>
+        <p class="card-summary">《科学美国人》报道，Anthropic 的 Project Glasswing 计划把未公开的 Claude Mythos 模型开放给谷歌、苹果、微软、摩根大通等可信伙伴，用于扫描软件并寻找漏洞。<strong>截至 10 月，该计划与合作伙伴累计发现至少 134,500 个软件漏洞，其中约四分之一被评为高危或严重级别，不少漏洞已潜伏多年未被发现；项目获评《科学美国人》2026 年最佳发明之一。</strong>批评者同时提醒，发现漏洞只是第一步，修复速度能否跟上漏洞产出仍是真实考验</p>
+        <div class="card-footer">
+          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#Claude Mythos</span>          <span class="card-tag">#漏洞挖掘</span>          
+          <a class="card-link" href="https://www.scientificamerican.com/article/how-anthropic-project-glasswing-used-ai-to-uncover-security-flaws/" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">安全争议</span>
+          <h3 class="card-title">前 OpenAI/Anthropic 研究员诉讼宣誓声明：为赶发布压缩安全测试、放宽内部标准</h3>
+        </div>
+        <p class="card-summary">财联社 12 月 29 日消息，多名前 OpenAI 与 Anthropic 研究人员近日在一宗诉讼中提交宣誓声明，指称两家公司曾为加快产品发布而压缩安全测试、放宽内部标准，暴露出头部 AI 企业在商业竞争与风险控制之间的矛盾。<strong>需要强调，这些指控目前仍属诉讼材料中的陈述，并非法院认定的事实；OpenAI 否认相关员工对公司安全管理的描述，Anthropic 也表示不同意诉讼中的指控。</strong>在资本与上市节奏同步提速的背景下，安全流程是否被让渡，正成为监管与公众追问的焦点</p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#安全治理</span>          
+          <a class="card-link" href="http://k.sina.com.cn/article_5953189932_162d6782c0670571g8.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">学术反弹</span>
+          <h3 class="card-title">305 名研究人员联名公开信，抗议 Anthropic 与 OpenAI 限制密码学研究使用前沿模型</h3>
+        </div>
+        <p class="card-summary">据《科学》报道，至少 305 名研究人员签署公开信，呼吁 Anthropic 与 OpenAI「改变方向」，以更完善的安全防护向他们开放最先进模型的访问权限。<strong>公开信发出之际，密码学正处于风口浪尖：有消息披露从银行账户到国家机密的多类加密系统出现新近发现的弱点，与美国政府密切合作的 AI 公司近几周放缓或暂停自身密码学研究，并对商业客户使用专有前沿模型作出限制。</strong>科学家担忧，一刀切的限制会拖慢合法的密码防御研究，安全边界如何做到「防滥用而不防研究」成为新难题</p>
+        <div class="card-footer">
+          <span class="card-tag">#密码学</span>          <span class="card-tag">#前沿模型</span>          <span class="card-tag">#公开信</span>          
+          <a class="card-link" href="http://finance.sina.com.cn/tech/roll/2026-12-29/doc-inkftyrq9842037.shtml" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">调用格局</span>
+          <h3 class="card-title">中国大模型周调用量 183.12 万亿 Token 连续 35 周超美国，多家国内公司对 Anthropic 设限</h3>
+        </div>
+        <p class="card-summary">OpenRouter 数据显示，上周（12 月 21 日至 27 日）全球 AI 大模型总调用量为 280 万亿 Token，环比下滑 9.09%；其中上榜的中国大模型周调用量达 183.12 万亿 Token，同期美国大模型为 19.18 万亿 Token，<strong>中国模型连续 35 周超过美国、稳居全球首位</strong>。与此同时，据央视财经报道，声湃、蚂蚁集团 inclusionAI、原点星辉分别从内容访问管控、开源模型授权等维度对 Anthropic 设置规则，导火索是 Anthropic 限制外部研究者用新一代 Opus 开展大语言模型预训练相关研究，开源社区反制正延伸至国内科技企业</p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenRouter</span>          <span class="card-tag">#国产模型</span>          <span class="card-tag">#开源授权</span>          
+          <a class="card-link" href="https://baijiahao.baidu.com/s?id=1885860979404937891&wfr=spider&for=pc" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-teal">💼</div>
+    <span class="section-title">投资与商业</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">商业化承压</span>
+          <h3 class="card-title">OpenAI 四季度营收落后内部目标近 20%、单季烧钱 135 亿美元，IPO 前估值承压</h3>
+        </div>
+        <p class="card-summary">英国《金融时报》及财联社报道，自今年夏季年化营收突破 500 亿美元后，OpenAI 增速明显放缓；截至 11 月底年化营收仍约 500 亿美元，较四季度内部预期低近 20%，企业业务落后季度目标达 42%。<strong>最近一个季度公司现金消耗达 135 亿美元，而到 2030 年前投入约 6000 亿美元算力基建的承诺仍在；总裁布罗克曼已要求员工把重心从扩大用户规模转向营收与效率。</strong>公司今年 6 月已保密提交 IPO 申请、目标 2027 年上半年上市，本轮融资 1.25 万亿美元估值令多数投资者望而却步，明年计划靠定制模型、广告与芯片销售拓宽收入</p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#IPO</span>          <span class="card-tag">#现金流</span>          
+          <a class="card-link" href="https://www.cls.cn/detail/2574638" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">国产算力</span>
+          <h3 class="card-title">摩尔线程 MDC 2026 今日开幕：拟发布 MTT S6000 旗舰 GPU 与 MTT T1000 推理 GPU</h3>
+        </div>
+        <p class="card-summary">摩尔线程 12 月 28 日晚公告，将于 12 月 29 日至 30 日在北京举行的 2026 MUSA 开发者大会发布多款新品。<strong>MTT S6000 是继 S5000 后的新一代旗舰 GPU，覆盖云端大模型训练与推理，基于其构建的十万卡级智算集群技术方案以超节点为基本扩展单元、技术层面可支撑十万亿级参数模型训练；MTT T1000 为数据中心级推理 GPU，可组建承载更大参数量的超节点，另有 MTT S180 与 MTT X500 分别面向个人智算与专业场景。</strong>公司同时提示，新品仍处客户技术对接与订单沟通阶段、尚未形成销售收入，十万卡集群方案亦待商业化验证</p>
+        <div class="card-footer">
+          <span class="card-tag">#摩尔线程</span>          <span class="card-tag">#MUSA</span>          <span class="card-tag">#国产 GPU</span>          
+          <a class="card-link" href="https://www.ithome.com/1/048/773.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">市场与产业链</span>
+          <h3 class="card-title">美股三大指数集体收跌；SK 海力士拟 2027 年推 3D 堆叠 DRAM 原型，台积电先进制程料涨 5-10%</h3>
+        </div>
+        <p class="card-summary">美东时间周一，受加勒比地区局势升级影响，美股三大指数集体收跌（道指 -0.11%、纳指 -0.38%、标普 -0.16%），大型科技股走低、英伟达小幅上涨；A 股同日成交额 1.13 万亿元创年内新低，恒生科技指数跌 3.48%、大模型股大跌。<strong>产业链方面，SK 海力士计划在清州 P&T6 工厂验证名为 sHBM 的三维堆叠 DRAM 原型，目标实现超过 7 万个数据 I/O 通道（为 HBM4 的 34 倍以上），预计 2030 年前后商业化；业界消息称台积电 2027 年先进制程涨价方案已定，幅度约 5% 至 10%。</strong>算力上游的稀缺定价与二级市场的谨慎情绪正在并行</p>
+        <div class="card-footer">
+          <span class="card-tag">#美股</span>          <span class="card-tag">#HBM</span>          <span class="card-tag">#台积电</span>          
+          <a class="card-link" href="http://baijiahao.baidu.com/s?id=1885866039300014325&wfr=spider&for=pc" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🏛️</div>
+    <span class="section-title">政策与行业生态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">基础立法</span>
+          <h3 class="card-title">《中华人民共和国人工智能法（草案）》提请初次审议：共 6 章 81 条，构建全生命周期安全防治体系</h3>
+        </div>
+        <p class="card-summary">12 月 28 日，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议。这是我国人工智能领域的基础性、综合性立法，<strong>共 6 章 81 条，涵盖总体要求、促进发展、加强治理、国际合作与法律责任，提出建立国家人工智能协调机制、覆盖全生命周期的安全风险防治体系，以及分级分类、动态适应的监管制度，并对关键人工智能治理作出特别规定，同时为各行业应用预留制度空间。</strong>按通常立法程序，草案还将经历后续审议，成立与施行时间尚未确定</p>
+        <div class="card-footer">
+          <span class="card-tag">#人工智能法</span>          <span class="card-tag">#全国人大常委会</span>          <span class="card-tag">#分级分类</span>          
+          <a class="card-link" href="http://www.npc.gov.cn/c2/c30834/202612/t20261228_459499.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">跨境执法</span>
+          <h3 class="card-title">美国芯片出口管制新法不签字自动成法，新加坡正式控告 Megaspeed、韩国发布代理型 AI 指南</h3>
+        </div>
+        <p class="card-summary">全球 AI 监管在 48 小时内密集落子：<strong>美国总统表示不签署但允许《2026 年出口管制现代化法案》（S.6088）到期自动成法</strong>，该法案整合 AI OVERWATCH、Chip Security、MATCH 等，涉及先进 AI 芯片分级许可、位置核验与云端远程访问许可，BIS 实施细则待出；新加坡对 Megaspeed 正式提起两项犯罪所得转移控状，涉 576 台含英伟达芯片服务器、约 1.6184 亿美元；韩国个人信息保护委员会发布《代理型 AI 个人信息处理指南》，要求最小必要权限、执行日志留存与高风险行为事前人工批准。芯片流向与智能体权限，正同步进入多国执法视野</p>
+        <div class="card-footer">
+          <span class="card-tag">#出口管制</span>          <span class="card-tag">#Megaspeed</span>          <span class="card-tag">#智能体合规</span>          
+          <a class="card-link" href="http://baijiahao.baidu.com/s?id=1885837416085478142&wfr=spider&for=pc" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">发展与安全</span>
+          <h3 class="card-title">南京启动首批词元券兑付最高补 500 万元；境内发现针对 AI 开发环境的木马病毒</h3>
+        </div>
+        <p class="card-summary">南京市工信局、市财政局印发通知，启动 2026—2027 年首批词元券（Token 券）兑付，支持用算主体开展模型训练、部署推理与智能产品开发，高校院所科研与产业化项目及 OPC 社区采购智算服务亦在支持范围，<strong>单个主体最高补贴 500 万元</strong>——地方补贴正从算力券进化为直接补贴 Token 用量。安全侧同日拉响警报：国家计算机病毒应急处理中心在中国境内发现针对 Windows 平台人工智能开发环境的木马病毒，伪装系统服务长期驻留，既占用 CPU/GPU 恶意挖矿，也意图窃取 AI 编程助手与浏览器登录凭据；另据财联社，50 余家第三方支付机构银企直联端口遭 AI 工具辅助入侵，金融监管已发出风险提示</p>
+        <div class="card-footer">
+          <span class="card-tag">#词元券</span>          <span class="card-tag">#AI 安全</span>          <span class="card-tag">#产业生态</span>          
+          <a class="card-link" href="https://www.ithome.com/1/048/720.htm" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="editor-pick">
+  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
+  <div class="editor-pick-content"><p>今天最清晰的信号，是 AI 正被同时推向「物理世界」与「制度世界」。腾讯混元把通用智能体接到机器人操作上，摩尔线程用新一代 GPU 与十万卡集群方案指向「国芯训国模」，Kimi 则把 Flash 模型的推理强度做成可拨动的档位——能力交付越来越像一门可计价的工程。</p><p><strong>但另一张账本同样刺眼。</strong>OpenAI 年化营收停在 500 亿美元、单季消耗 135 亿美元，前员工在诉讼中指称两家公司为赶进度压缩安全测试，305 名科学家联名抗议前沿模型对密码学研究的封锁；中国人工智能法草案一审、美国出口管制法自动成法、新加坡刑事控罪与南京词元券同日出现。2026 年收官之际，行业比拼的已不只是谁的模型更强，而是谁能在算力、安全与合规三重约束下，把每一次调用都变成可持续的生意。</p></div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+  <p class="footer-text">2026年12月29日 星期二</p>
+</div>
+  </div>
+  <script>
+  (function() {
+var availableDates = [];
+var calYear = 2026, calMonth = 11;
+
+fetch('manifest.json?t=' + Date.now())
+  .then(function(r){return r.json();})
+  .then(function(data){
+    availableDates = data.dates || [];
+    renderCalendar();
+  })
+  .catch(function(){
+    availableDates = ['2026-12-29'];
+    renderCalendar();
+  });
+
+window.openCalendar = function() {
+  document.getElementById('calOverlay').classList.add('active');
+  renderCalendar();
+};
+window.closeCalendar = function(e) {
+  if (!e || e.target.id === 'calOverlay') {
+    document.getElementById('calOverlay').classList.remove('active');
+  }
+};
+window.changeMonth = function(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.goToDate = function(dateStr) {
+  if (dateStr === '2026-12-29') {
+    window.location.href = 'index.html';
+  } else {
+    window.location.href = 'ai-daily-' + dateStr + '.html';
+  }
+};
+
+function renderCalendar() {
+  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
+  var firstDay = new Date(calYear, calMonth, 1).getDay();
+  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  var prevDays = new Date(calYear, calMonth, 0).getDate();
+  var html = '';
+  for (var i = firstDay - 1; i >= 0; i--) {
+    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
+  }
+  for (var d = 1; d <= daysInMonth; d++) {
+    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var cls = 'calendar-day';
+    var isAvail = availableDates.indexOf(ds) !== -1;
+    var isToday = ds === '2026-12-29';
+    if (isAvail) cls += ' available';
+    if (isToday) cls += ' today';
+    if (isAvail) {
+      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
+    } else {
+      html += '<button class="' + cls + '" disabled>' + d + '</button>';
+    }
+  }
+  var totalCells = firstDay + daysInMonth;
+  var nextPadding = (7 - (totalCells % 7)) % 7;
+  for (var j = 1; j <= nextPadding; j++) {
+    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+  })();
+  </script>
+
+</body>
+</html>
