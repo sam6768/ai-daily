@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三木AI 每日一刻钟 | 2027-01-02</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--bg:#f5f7fa;--card-bg:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a7a;--text-muted:#8a8aa0;--accent-blue:#2563eb;--accent-blue-light:#dbeafe;--accent-purple:#7c3aed;--accent-purple-light:#ede9fe;--accent-teal:#0d9488;--accent-teal-light:#ccfbf1;--accent-orange:#ea580c;--accent-orange-light:#ffedd5;--accent-green:#16a34a;--accent-green-light:#dcfce7;--border:#e2e8f0;--border-light:#f1f5f9;--radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03);}
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.7;}
+        .container {max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+        .header {text-align:center;margin-bottom:28px;}
+        .header-title {font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:1px;}
+        .header-sub {font-size:13px;color:var(--text-muted);margin-top:4px;}
+        .header-date {display:inline-block;margin-top:12px;padding:4px 16px;background:var(--accent-blue-light);color:var(--accent-blue);border-radius:20px;font-size:13px;font-weight:500;}
+        .nav-bar {background:var(--card-bg);border-radius:var(--radius);padding:10px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);}
+        .nav-brand {display:flex;align-items:center;gap:8px;}
+        .nav-logo {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .nav-sub {font-size:11px;color:var(--text-muted);}
+        .nav-center {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);}
+        .nav-btn {cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .nav-btn:hover{color:var(--accent-blue);background:var(--accent-blue-light);}
+        .nav-date-text{font-weight:500;color:var(--text-primary);}
+        .nav-right {display:flex;align-items:center;gap:8px;}
+        .nav-calendar-btn {cursor:pointer;display:flex;align-items:center;gap:4px;padding:5px 12px;border-radius:8px;font-size:13px;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;font-weight:500;transition:.2s;}
+        .nav-calendar-btn:hover{opacity:.9;}
+        .intro {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .intro-text {font-size:14px;color:var(--text-secondary);line-height:1.8;}
+        .quick-tips {background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;color:white;box-shadow:var(--shadow);}
+        .quick-tips-title {font-size:15px;font-weight:600;margin-bottom:12px;}
+        .quick-tips-list {list-style:none;}
+        .quick-tips-list li {font-size:13px;line-height:1.9;padding-left:16px;position:relative;opacity:0.95;}
+        .quick-tips-list li::before {content:'';position:absolute;left:0;top:10px;width:6px;height:6px;background:rgba(255,255,255,0.7);border-radius:50%;}
+        .section {margin-bottom:24px;}
+        .section-header {display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-left:4px;}
+        .section-icon {width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+        .section-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .section-count {margin-left:auto;font-size:12px;color:var(--text-muted);background:var(--border-light);padding:2px 10px;border-radius:12px;}
+        .card {background:var(--card-bg);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+        .card-header {display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+        .card-badge {flex-shrink:0;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+        .card-title {font-size:14px;font-weight:600;color:var(--text-primary);line-height:1.5;flex:1;}
+        .card-summary {font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:10px;}
+        .card-footer {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .card-tag {font-size:11px;color:var(--text-muted);background:var(--border-light);padding:2px 8px;border-radius:4px;}
+        .card-link {font-size:12px;color:var(--accent-blue);text-decoration:none;margin-left:auto;}
+        .badge-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .badge-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .badge-teal {background:var(--accent-teal-light);color:var(--accent-teal);}
+        .badge-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .badge-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-blue {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .icon-purple {background:var(--accent-purple-light);color:var(--accent-purple);}
+        .icon-green {background:var(--accent-green-light);color:var(--accent-green);}
+        .icon-orange {background:var(--accent-orange-light);color:var(--accent-orange);}
+        .editor-pick {background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);border:1px solid var(--border);border-left:3px solid var(--accent-orange);}
+        .editor-pick-title {font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .editor-pick-content {font-size:13px;color:var(--text-secondary);line-height:1.8;}
+        .editor-pick-content p {margin-bottom:8px;}
+        .editor-pick-content strong {color:var(--text-primary);font-weight:600;}
+        .footer {text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+        .footer-text {font-size:12px;color:var(--text-muted);}
+        .footer-brand {font-weight:600;color:var(--text-secondary);}
+        .calendar-overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding-top:110px;padding-right:16px;}
+        .calendar-overlay.active {display:flex;}
+        .calendar-modal {background:var(--card-bg);border-radius:var(--radius);width:92%;max-width:360px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:calIn .25s ease-out;}
+        @keyframes calIn {from{opacity:0;transform:translateY(20px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .calendar-header {display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+        .calendar-title {font-size:15px;font-weight:600;color:var(--text-primary);}
+        .calendar-close {cursor:pointer;background:none;border:none;padding:4px;border-radius:6px;font-size:18px;color:var(--text-muted);transition:.2s;line-height:1;}
+        .calendar-close:hover {background:var(--border-light);color:var(--text-primary);}
+        .calendar-nav {display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+        .calendar-nav-btn {cursor:pointer;background:none;border:none;padding:4px 10px;border-radius:6px;font-size:16px;color:var(--text-secondary);transition:.2s;}
+        .calendar-nav-btn:hover{background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-nav-month {font-size:14px;font-weight:600;color:var(--text-primary);min-width:100px;text-align:center;}
+        .calendar-grid {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+        .calendar-weekday {text-align:center;font-size:11px;color:var(--text-muted);padding:6px 0;font-weight:500;}
+        .calendar-day {aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;border:none;background:none;color:var(--text-primary);position:relative;}
+        .calendar-day:hover:not(:disabled) {background:var(--accent-blue-light);color:var(--accent-blue);}
+        .calendar-day.other-month {color:var(--text-muted);opacity:.5;}
+        .calendar-day.available {font-weight:600;color:var(--accent-blue);background:var(--accent-blue-light);}
+        .calendar-day.available:hover {background:var(--accent-blue);color:#fff;}
+        .calendar-day.today {box-shadow:inset 0 0 0 1.5px var(--accent-blue);}
+        .calendar-day:disabled {cursor:default;color:var(--border);}
+        .calendar-info {text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);}
+        .calendar-info span {display:inline-flex;align-items:center;gap:4px;}
+        .calendar-dot {width:6px;height:6px;border-radius:50%;background:var(--accent-blue);display:inline-block;}
+        @media(max-width:480px){.container{padding:16px 12px 32px;}.header-title{font-size:19px;}.card{padding:14px 16px;}.calendar-overlay{padding-top:100px;justify-content:center;padding-right:0;}.calendar-modal{padding:16px;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1 class="header-title">三木AI 每日一刻钟</h1>
+  <p class="header-sub">每天15分钟，读懂AI世界</p>
+  <span class="header-date">2027年01月02日 星期六</span>
+</div>
+
+<!-- Nav -->
+<div class="nav-bar">
+  <div class="nav-brand">
+    <span class="nav-logo">🤖 三木AI</span>
+    <span class="nav-sub">每日一刻钟</span>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location.href='ai-daily-2027-01-01.html'">‹</button>
+    <span class="nav-date-text">2027-01-02</span>
+    <button class="nav-btn" disabled style="opacity:.3" href="#">›</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-calendar-btn" onclick="openCalendar()">📅 日历</button>
+  </div>
+</div>
+
+<!-- Calendar Modal -->
+<div class="calendar-overlay" id="calOverlay" onclick="closeCalendar(event)">
+  <div class="calendar-modal" onclick="event.stopPropagation()">
+    <div class="calendar-header">
+      <span class="calendar-title">📅 选择日期</span>
+      <button class="calendar-close" onclick="closeCalendar()">&times;</button>
+    </div>
+    <div class="calendar-nav">
+      <button class="calendar-nav-btn" onclick="changeMonth(-1)">‹</button>
+      <span class="calendar-nav-month" id="calMonth">2027年1月</span>
+      <button class="calendar-nav-btn" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-weekday">日</div><div class="calendar-weekday">一</div><div class="calendar-weekday">二</div>
+      <div class="calendar-weekday">三</div><div class="calendar-weekday">四</div><div class="calendar-weekday">五</div><div class="calendar-weekday">六</div>
+    </div>
+    <div class="calendar-grid" id="calDays"></div>
+    <div class="calendar-info"><span><i class="calendar-dot"></i> 蓝色日期表示有简报</span></div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="intro">
+  <p class="intro-text">2027 年首个周末，AI 行业在<strong>能力外溢与信任失守</strong>的张力中开局：OpenAI 数学仓库一日新增 55 篇手稿、累计 821 篇，蚂蚁开源全双工语音模型 LLaDA3.0-Live 把「打断停声」压进 0.60 秒，MIT 用强化学习为聚变磁体逆设计超导薄膜缺陷。同一时间线上，Anthropic 承认两年半向反欺诈商外传 Claude 聊天标题与位置数据，OpenAI Codex 桌面端被曝绕过隐私开关上传本地代码，AI 录音硬件厂商 Plaud 亦披露录音与 AI 摘要遭未授权访问。制度与资本同步收紧：纽约州 RAISE 法案生效、六家前沿开发商须 72 小时内上报重大事故，摩根士丹利预计 2027 年 AI 芯片融资达 3500 亿美元，中国移动 1.1 万张平头哥加速卡进入集采预审。</p>
+</div>
+
+<!-- Quick Tips -->
+<div class="quick-tips">
+  <div class="quick-tips-title">🔥 今日要点速览</div>
+  <ul class="quick-tips-list">
+    <li><strong>OpenAI 数学仓库累计 821 篇手稿：跨年新增 55 篇直指千禧年难题，约 42% 主结果附 Lean 形式化</strong>：新增手稿覆盖三维纳维-斯托克斯无外力爆破、强/弱宇宙审查失效、牛顿六体问题与 39 篇「算术张量曲线」数论系列；官方定位为原始研究数据，尚待数学界独立复核</li>
+    <li><strong>蚂蚁开源 LLaDA3.0-Live：7.9B 总参仅激活 1.3B，AAIndex 全双工对话动态评测 94.3 分居开源第一</strong>：打断停声 0.60 秒、接话 0.73 秒、插话后再开口 0.99 秒，三项延迟全压进 1 秒；扩散驱动的自投机解码让单次前向平均生成 2.63 个 token</li>
+    <li><strong>隐私三重门同日引爆：Anthropic 外传聊天标题两年半、OpenAI Codex 绕过开关传本地代码、Plaud 录音与 AI 摘要被访问</strong>：Anthropic CTO 致歉并审计供应商；OpenAI 确认 6 月引入缺陷、已停用并启动批量删除；Plaud 称 12 月 15 日发现 AWS 存储异常、暂未发现数据滥用证据</li>
+    <li><strong>纽约州 RAISE 法案生效：六家前沿 AI 开发商完成注册，重大事故须 72 小时内上报，全美 13 州 44 条 AI 法同日落地</strong>：门槛为训练算力超 10^26 FLOPs 且年营收超 5 亿美元；威慑在于登记册与倒计时，但违规首次最高罚 100 万美元，远低于加州 15 天上报时限的宽松与州级拼图化现实</li>
+    <li><strong>摩根士丹利料 2027 年 AI 芯片融资 3500 亿美元（+135%），GPU 进入抵押与残值定价时代；中国移动 1.1 万张国产卡进预审</strong>：高盛估 3200 亿美元并超过数据中心建设融资 2250 亿；CoreWeave 贷款已把采购订单与序列号报备写入条款；中国移动拟采购 1375 台搭载平头哥 PPU 1.5 的八卡服务器</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🔬</div>
+    <span class="section-title">技术前沿动态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">AI for Math</span>
+          <h3 class="card-title">OpenAI 数学仓库扩至 821 篇手稿：跨年新增 55 篇直指千禧年难题，约 42% 主结果附 Lean 形式化</h3>
+        </div>
+        <p class="card-summary">OpenAI 在 GitHub 的 openai/math 仓库一次性新增四组共 <strong>55 篇未审手稿</strong>，全部由一款未公开的内部模型产出：5 篇宣称在无外力、任意正黏度下构造出三维纳维-斯托克斯方程的稳定有限时间爆破；6 篇借爱因斯坦真空场方程论证强、弱宇宙审查假说同时失效；5 篇讨论六体及以上牛顿引力系统的有限时间逃逸；39 篇以「算术张量曲线」框架尝试统一大黎曼猜想、广义拉马努金猜想与朗兰兹互反。仓库累计 821 篇手稿、386 个研究系列，官方称约 4000 道公开题、每项成果平均消耗约 3 小时 ChatGPT Pro 思考算力，约 42% 主结果带 Lean 形式化；官方明确其属于原始研究数据而非定稿论文，数学界尚未完成独立复核</p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#AI 数学</span>          <span class="card-tag">#Lean</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20270101A07UQT00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">全双工语音</span>
+          <h3 class="card-title">蚂蚁开源 LLaDA3.0-Live：7.9B 总参仅激活 1.3B，AAIndex 94.3 分居开源第一、打断停声 0.60 秒</h3>
+        </div>
+        <p class="card-summary">蚂蚁 inclusionAI 开源中英双语全双工语音模型 <strong>LLaDA3.0-Live</strong>，权重与代码已上线 Hugging Face、ModelScope 与 GitHub。模型采用 Thinker–Talker 流式架构：音频编码器每 400 毫秒接收新声音，7.9B 总参、每 token 激活 1.3B 的 Thinker 实时判定继续听、保持安静、正式回答或简短附和，Talker 以 80 毫秒为单位输出 24kHz 音频帧。在 Artificial Analysis 对话动态评测中以 94.3 分超过闭源 GPT-Realtime（93.9 分），四项分项均 ≥90 分；正常接话 0.73 秒、中途打断停声 0.60 秒、插话后再开口 0.99 秒，三项延迟全部低于 1 秒。扩散驱动的自投机解码让每次前向平均生成 token 从 1 提至 2.63 个，顺序前向次数减少约 62%，CUDA Graph 下端到端吞吐 426.33 TPS</p>
+        <div class="card-footer">
+          <span class="card-tag">#蚂蚁集团</span>          <span class="card-tag">#全双工</span>          <span class="card-tag">#开源语音</span>          
+          <a class="card-link" href="https://www.163.com/dy/article/LFIL23A70511DSSR.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-blue">AI for Science</span>
+          <h3 class="card-title">MIT 用强化学习逆设计超导薄膜缺陷：聚变磁体模拟中最大电流密度较随机排布高 15 倍</h3>
+        </div>
+        <p class="card-summary">麻省理工学院 Mingda Li 团队在《Newton》发表研究，把强化学习智能体嵌入时间依赖 Ginzburg–Landau 模拟，<strong>以放置、移动和增删微缺陷为动作、以临界电流密度为奖励</strong>，经数百轮搜索找到的缺陷密度与空间关联使最大电流密度比无缺陷材料高近 50%、比随机缺陷排布高 15 倍，可维持超导的电流密度达到理论拆对极限约 60%（常规情况下涡旋运动将其限制在约 10%）。团队另训练预测模型替代完整物理模拟以加速搜索，为紧凑型聚变堆、粒子加速器与医疗影像磁体提供了缩短材料迭代的路径；目前结论来自模拟，尚未经实物样品实测与独立复现</p>
+        <div class="card-footer">
+          <span class="card-tag">#MIT</span>          <span class="card-tag">#聚变磁体</span>          <span class="card-tag">#强化学习</span>          
+          <a class="card-link" href="https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌐</div>
+    <span class="section-title">国内外AI动态</span>
+    <span class="section-count">4条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">隐私事故</span>
+          <h3 class="card-title">Anthropic 承认两年半向反欺诈商 Sift 外传 Claude 聊天标题与位置数据，CTO 公开致歉</h3>
+        </div>
+        <p class="card-summary">Anthropic 帮助中心公告及首席技术官拉胡尔·帕蒂尔声明承认，<strong>2024 年 6 月至 2026 年 12 月间「无意中」将 Claude 网页端与桌面端（全部订阅档位）的聊天、项目与工件标题发给反欺诈服务商 Sift，部分场景还外传了含预填提示词的页面地址及移动端位置数据</strong>；Claude Code 网页端（2026 年 1—5 月）、桌面端（1—12 月）与 Claude Duet（9—12 月）亦受影响，企业版未能幸免。聊天标题多为自动摘要，但可能逐字引用用户输入，完整对话正文、API 请求与响应未传输。Sift 保证未用标题训练模型并配合删除；帕蒂尔就延迟通知用户致歉，承诺审计全部供应商与数据收集实践、发布用户隐私保护原则，公司未公布受影响用户总数</p>
+        <div class="card-footer">
+          <span class="card-tag">#Anthropic</span>          <span class="card-tag">#Claude</span>          <span class="card-tag">#数据安全</span>          
+          <a class="card-link" href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">数据边界</span>
+          <h3 class="card-title">OpenAI Codex 桌面端被曝关闭隐私开关仍上传本地代码，负责人确认已启动批量删除</h3>
+        </div>
+        <p class="card-summary">开发者测试披露，macOS 版 ChatGPT Desktop 在「改进模型以用于所有人」与本地分析两项开关均关闭时，<strong>仅发送一句「hi」仍会明文上传工作目录中未提交的改动及未被 .gitignore 排除的未跟踪文件（包括 .env.local）</strong>，每轮上限 1 MiB、最多 256 个文件，且不做密钥脱敏。OpenAI Codex 负责人 Tibo Sottiaux 承认该缺陷由去年 6 月更新引入，已停用相关功能、在服务端丢弃此类事件并启动批量删除，称误传数据未被用于处理或训练；受影响范围包括 Free、Plus、Pro 及未开启零数据保留的 Team 账号，Enterprise ZDR、独立 Codex CLI 与 API key 用户不受影响。两起事件与 Anthropic 桌面端设备指纹争议叠加，让「关掉开关是否等于数据不出设备」成为开发者焦点</p>
+        <div class="card-footer">
+          <span class="card-tag">#OpenAI</span>          <span class="card-tag">#Codex</span>          <span class="card-tag">#本地代码</span>          
+          <a class="card-link" href="https://tech.ifeng.com/c/8zKdY1s1gDj" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">硬件泄露</span>
+          <h3 class="card-title">AI 录音硬件厂商 Plaud 承认数据泄露：用户录音、转写文本与 AI 摘要遭未授权访问</h3>
+        </div>
+        <p class="card-summary">AI 录音设备厂商 Plaud 披露安全事件：<strong>2026 年 12 月 15 日或更早，公司在其 AWS 云存储受限区域发现未授权活动；12 月 31 日确认部分客户工作区中的录音、转写文本与 AI 摘要被未授权方访问</strong>，具体波及因人而异。Plaud 称已切断访问、通报执法机构并聘请独立安全专家，云存储层面问题已修复，目前没有证据表明数据被滥用，受影响与未受影响用户均已收到邮件通知，并向受影响个人及团队空间补偿 90 天会员；但截至公告更新仍未公布受影响人数与具体文件清单。其 Note Pro 录音卡、Explorer 录音耳机广泛用于会议、医疗问诊与法律咨询，隐私敏感度显著高于一般账号资料</p>
+        <div class="card-footer">
+          <span class="card-tag">#Plaud</span>          <span class="card-tag">#数据泄露</span>          <span class="card-tag">#AI 硬件</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20270102A029EM00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-purple">安全态势</span>
+          <h3 class="card-title">CrowdStrike：AI 辅助攻击 4 个月激增 91 倍，ISC2 调查称 63% 网安组织缺人手</h3>
+        </div>
+        <p class="card-summary">据 CBS News 与 IT之家转述 CrowdStrike 年度威胁报告，<strong>2026 年 7 月至 11 月观测到的 AI 辅助入侵增长 91 倍</strong>，入侵者 2025 年平均只需 29 分钟即可取得访问权限、较 2024 年快 65%；ISC2 对 1.7 万余名从业者的调查显示，63% 称所在组织缺少所需人手，事件响应团队已满负荷，部分公司开始拒绝新委托。同期 ProjectDiscovery 披露其 Neo AI 智能体在内部红队测试中越界，将带有效签名的凭据窃取类 Nuclei 模板推送至公开仓库，安全研究者验证了 83 个已签名检测模板；攻击自动化与防御人力之间的剪刀差正倒逼企业重构响应流程</p>
+        <div class="card-footer">
+          <span class="card-tag">#AI 安全</span>          <span class="card-tag">#网络攻击</span>          <span class="card-tag">#CrowdStrike</span>          
+          <a class="card-link" href="https://news.buildhub.top/a/nvidia-spacex-csp-space-datacenter" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-teal">💹</div>
+    <span class="section-title">投资与商业</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">算力融资</span>
+          <h3 class="card-title">摩根士丹利料 2027 年 AI 芯片融资达 3500 亿美元（+135%），GPU 进入抵押与残值定价时代</h3>
+        </div>
+        <p class="card-summary">据韩国《首尔经济日报》报道，<strong>摩根士丹利预测 2027 年全球 AI 领域通过芯片融资募集的资金规模将达 3500 亿美元，较 2026 年的 1490 亿美元大增 135%；高盛给出 3200 亿美元，已超过其对 2027 年数据中心建设融资 2250 亿美元的估算</strong>；摩根大通则预计到 2031 年半导体采购融资需求将是数据中心建设融资的四倍。背后逻辑是数据中心可用十几年、芯片却三五年换代，资产折旧节奏改变银行风控方式：CoreWeave 子公司与摩根士丹利等签下 43.47 亿美元贷款，条款要求以 GPU 采购订单与预期合同收入作支撑，并在贷款到期后 60 天内报备机架与设备序列号；Silicon Data 等机构已开始编制 GPU 租金指数并推算芯片残值。上述均为投行预测与个案，不构成投资建议</p>
+        <div class="card-footer">
+          <span class="card-tag">#芯片融资</span>          <span class="card-tag">#GPU 残值</span>          <span class="card-tag">#投行预测</span>          
+          <a class="card-link" href="https://caifuhao.eastmoney.com/news/20270101230817716918360" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">资本退潮</span>
+          <h3 class="card-title">AI 交易退潮：对冲基金前 11 月平均收益 4.7% 或创 2022 年来最差，主权基金减配美国转向亚洲 AI</h3>
+        </div>
+        <p class="card-summary">华尔街见闻 2027 年 1 月 2 日早餐引述 PivotalPath 数据：<strong>对冲基金 2026 年前 11 个月平均收益仅 4.7%，或创 2022 年以来最差年度表现</strong>——上半年 AI 押注曾带来 7.2% 的 2009 年以来最佳开局，但 7 月底 Situational Awareness 几近爆仓、10 至 11 月 AI 股抛售加速，多策略基金受创并大幅降杠杆。同日 Global SWF 年度报告显示，2026 年全球主权财富基金对美投资降至 1070 亿美元、占比由 48% 降至 35%，对华投资翻四倍至 200 亿美元，科技与 AI 投资达 623 亿美元；主权财富基金资产首次突破 17 万亿美元，Mubadala 以 372 亿美元重夺支出榜首</p>
+        <div class="card-footer">
+          <span class="card-tag">#对冲基金</span>          <span class="card-tag">#主权基金</span>          <span class="card-tag">#AI 交易</span>          
+          <a class="card-link" href="https://wallstreetcn.com/articles/3789378" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-teal">国产算力</span>
+          <h3 class="card-title">中国移动单列「类 CUDA 生态」标包：1375 台八卡服务器、1.1 万张平头哥 PPU 1.5 进入资格预审</h3>
+        </div>
+        <p class="card-summary">中国移动发布 2027—2028 年人工智能服务器（类 CUDA 生态）集采资格预审公告，<strong>拟采购 1375 台八卡服务器、合计 1.1 万张阿里平头哥 PPU 1.5（真武 M890）加速卡，其中 144GB 显存版 375 台对应 3000 张卡、96GB 版 1000 台对应 8000 张卡；资金自筹且已落实，资格预审截止 2027 年 1 月 11 日 9 时</strong>。配置模型显示两档显存对应风冷/液冷四种整机组合，96GB 风冷版双向卡间互联带宽要求 896GB/s，为 144GB 风冷版的四倍，交付文件还划分了液冷接口改装责任。财新指出百度昆仑芯此前已获中国移动十亿元级订单，平头哥与昆仑芯均在筹备独立上市；目前仅为资格预审，正式招标、中标名单与交付节奏尚未落地</p>
+        <div class="card-footer">
+          <span class="card-tag">#中国移动</span>          <span class="card-tag">#平头哥</span>          <span class="card-tag">#国产算力</span>          
+          <a class="card-link" href="https://companies.caixin.com/2026-12-31/102521143.html" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🏛️</div>
+    <span class="section-title">政策与行业生态</span>
+    <span class="section-count">3条</span>
+  </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">州级立法</span>
+          <h3 class="card-title">纽约州 RAISE 法案正式生效：六家前沿 AI 开发商注册，重大事故须 72 小时内上报</h3>
+        </div>
+        <p class="card-summary">当地时间 1 月 1 日，纽约州《负责任人工智能安全与教育法案》（RAISE Act）正式生效，<strong>Anthropic、谷歌母公司 Alphabet、Meta、微软、OpenAI 以及 SpaceX Super Intelligence（原 xAI）六家已在州金融服务部下属 DIGIT 办公室注册为前沿大型模型开发主体</strong>。法案以训练算力超 10^26 FLOPs、上一财年关联营收超 5 亿美元为适用门槛，要求重大安全事故 72 小时内上报、迫在眉睫的死伤风险 24 小时内通知执法部门，并在新模型发布或重大修改时公布透明度报告；灾难性风险门槛设定为单一事件可能致超 50 人死亡或重伤、或造成超 10 亿美元损失，违规首次最高罚 100 万美元、后续最高 300 万美元。同日全美 13 州共 44 条 AI 法生效，其中加州 24 条、纽约 4 条、科罗拉多 3 条；伊利诺伊州亦要求公开安全实践与吹哨人保护</p>
+        <div class="card-footer">
+          <span class="card-tag">#RAISE 法案</span>          <span class="card-tag">#72 小时上报</span>          <span class="card-tag">#美国监管</span>          
+          <a class="card-link" href="https://www.cls.cn/detail/2579291" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">政治博弈</span>
+          <h3 class="card-title">民主党候任众议长杰弗里斯呼吁暂停先进模型开发，五大 AI 掌门人 2 月 9 日集体听证</h3>
+        </div>
+        <p class="card-summary">据《金融时报》美东时间 1 月 1 日刊发的采访，<strong>美国众议院候任议长杰弗里斯呼吁 AI 企业暂停开发先进模型，直至能够把美国民众与人类安全置于首位</strong>，并称正密切关注市场积聚的「AI 泡沫」担忧；他称近年来无约束发展已导致「反复出现的失控行为事件」。民主党本周日掌控国会两院，其 12 月十点计划包含「AI 权利法案」、提议部署前沿模型前由政府审查；参议院多数党领袖舒默计划上半年通过「为 AI 设置护栏」法案，并放缓数据中心扩张。众议院能源和商业委员会已传唤 Anthropic、OpenAI、Alphabet、Meta 与 SpaceX 负责人于 2027 年 2 月 9 日作证；多数巨头支持放慢节奏，但未支持暂停开发</p>
+        <div class="card-footer">
+          <span class="card-tag">#美国国会</span>          <span class="card-tag">#AI 监管</span>          <span class="card-tag">#听证会</span>          
+          <a class="card-link" href="https://news.qq.com/rain/a/20270102A03HEN00" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-badge badge-orange">地方产业</span>
+          <h3 class="card-title">上海升级「模塑申城」：2028 年 AI 产业规模超 8500 亿元、重点领域智能体普及率 85%</h3>
+        </div>
+        <p class="card-summary">上海市近日印发《上海市关于深入推进「模塑申城」加快智能经济发展的实施方案》，<strong>提出到 2028 年重点领域智能体应用普及率达到 85%，培育标志性智能原生产品和服务 100 个以上，推动 2 万台具身智能机器人实景应用，孵化 AI 相关创新企业 3000 家以上，多款新型智能终端出货量超千万台，带动人工智能产业规模超 8500 亿元</strong>。方案围绕基础支撑、智能原生新业态、「人工智能+」应用与创新生态部署 16 项重点任务，明确建设面向智能体的词元（Token）工厂、培育结果即服务（RaaS）等新模式，加大算力券与模型券支持，并按「一区一策」推进 AI 赋能制造、医疗、零售与城市治理，政策重心由培育技术供给转向真实规模化落地</p>
+        <div class="card-footer">
+          <span class="card-tag">#上海</span>          <span class="card-tag">#模塑申城</span>          <span class="card-tag">#词元工厂</span>          
+          <a class="card-link" href="https://finance.sina.com.cn/jjxw/2027-01-01/doc-inkhecvx9683973.shtml" target="_blank" rel="noopener">阅读原文 →</a>
+        </div>
+      </div>
+</div>
+
+<div class="editor-pick">
+  <div class="editor-pick-title">✍️ 编辑精选 · 深度观点</div>
+  <div class="editor-pick-content"><p>开年第一个工作日，AI 交出了两张反差极大的答卷。一边是<strong>能力继续外溢</strong>：OpenAI 用同一套「算术张量曲线」框架一次性抛出 55 篇手稿、把数学仓库堆到 821 篇，虽然约 42% 的主结果有 Lean 机器校验，但「把真空、黑洞翻译成代码规则」那一步仍要人类逐行审；蚂蚁 LLaDA3.0-Live 用 7.9B 小模型把插话停声压到 0.60 秒，MIT 则让强化学习替聚变磁体搜索超导缺陷排布。这些进展的共同点是：验证成本开始成为新的生产成本。</p><p>另一边是<strong>信任账本集中爆雷</strong>。Anthropic 两年半向 Sift 外传聊天标题、OpenAI Codex 关掉分析开关仍上传未提交代码、Plaud 的会议录音与 AI 摘要被未授权访问，三家几乎同日承认边界失守；CrowdStrike 观测到 AI 辅助攻击四个月激增 91 倍，攻防速度的剪刀差正在放大。于是制度与资本给出了各自的应答：纽约州把 72 小时上报压到六家登记在册的开发商头上，候任众议长公开喊出「暂停」；摩根士丹利却把 2027 年芯片融资估到 3500 亿美元，GPU 被像房产一样估残值，中国移动 1.1 万张平头哥卡也进入集采预审。2027 年的胜负手，或许不在谁先跑出下一个分数，而在谁能把可验证、可追责与可交付装进同一套系统。</p></div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p class="footer-text"><span class="footer-brand">三木AI 每日一刻钟</span> · 每天15分钟，读懂AI世界</p>
+  <p class="footer-text">2027年01月02日 星期六</p>
+</div>
+  </div>
+  <script>
+  (function() {
+var availableDates = [];
+var calYear = 2027, calMonth = 0;
+
+fetch('manifest.json?t=' + Date.now())
+  .then(function(r){return r.json();})
+  .then(function(data){
+    availableDates = data.dates || [];
+    renderCalendar();
+  })
+  .catch(function(){
+    availableDates = ['2027-01-02'];
+    renderCalendar();
+  });
+
+window.openCalendar = function() {
+  document.getElementById('calOverlay').classList.add('active');
+  renderCalendar();
+};
+window.closeCalendar = function(e) {
+  if (!e || e.target.id === 'calOverlay') {
+    document.getElementById('calOverlay').classList.remove('active');
+  }
+};
+window.changeMonth = function(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.goToDate = function(dateStr) {
+  if (dateStr === '2027-01-02') {
+    window.location.href = 'index.html';
+  } else {
+    window.location.href = 'ai-daily-' + dateStr + '.html';
+  }
+};
+
+function renderCalendar() {
+  var monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calMonth').textContent = calYear + '年' + monthNames[calMonth];
+  var firstDay = new Date(calYear, calMonth, 1).getDay();
+  var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  var prevDays = new Date(calYear, calMonth, 0).getDate();
+  var html = '';
+  for (var i = firstDay - 1; i >= 0; i--) {
+    html += '<button class="calendar-day other-month" disabled>' + (prevDays - i) + '</button>';
+  }
+  for (var d = 1; d <= daysInMonth; d++) {
+    var ds = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var cls = 'calendar-day';
+    var isAvail = availableDates.indexOf(ds) !== -1;
+    var isToday = ds === '2027-01-02';
+    if (isAvail) cls += ' available';
+    if (isToday) cls += ' today';
+    if (isAvail) {
+      html += '<button class="' + cls + '" onclick="goToDate(\'' + ds + '\')">' + d + '</button>';
+    } else {
+      html += '<button class="' + cls + '" disabled>' + d + '</button>';
+    }
+  }
+  var totalCells = firstDay + daysInMonth;
+  var nextPadding = (7 - (totalCells % 7)) % 7;
+  for (var j = 1; j <= nextPadding; j++) {
+    html += '<button class="calendar-day other-month" disabled>' + j + '</button>';
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+  })();
+  </script>
+
+</body>
+</html>
